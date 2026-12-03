@@ -4,10 +4,10 @@
 
 The icon sprite of the catalog page (`catalog/index.html`; source `catalog-src/sprite.svg`) contains icons from
 Lucide (https://lucide.dev, lucide-react 0.468.0), used under the ISC License below. Icons used:
-`align-center`, `align-justify`, `align-left`, `align-right`, `arrow-up`, `arrow-up-right`, `check`, `chevron-down`, `chevron-right`, `circle-check`, `circle-x`, `copy`, `diamond`, `ellipsis`, `eye-off`, `file-down`, `frame`, `image`, `info`, `link`, `link-2`, `log-out`, `mail`, `paperclip`, `pencil`, `pipette`, `plus`, `redo`, `scan`, `search`, `settings`, `share`, `sparkle`, `square-square`, `trash`, `triangle-alert`, `type`, `undo`, `user`, `users`, `x`.
+`align-center`, `align-justify`, `align-left`, `align-right`, `arrow-up`, `arrow-up-right`, `check`, `chevron-down`, `chevron-right`, `circle-check`, `circle-x`, `copy`, `diamond`, `ellipsis`, `eye-off`, `file-down`, `frame`, `image`, `info`, `link`, `link-2`, `log-out`, `mail`, `paperclip`, `pencil`, `pipette`, `plus`, `redo`, `scan`, `search`, `settings`, `share`, `square-square`, `trash`, `triangle-alert`, `type`, `undo`, `user`, `users`, `x`.
 
 The other icons of the sprite are not third-party: `i-mark` is the CoDis mark from the CoDis shell code, `i-stop`
-was drawn for this catalog.
+and `i-spark` were drawn for this catalog.
 
 ```
 ISC License

@@ -43,33 +43,43 @@ Dark is the default (`:root`). Any element with `data-cd-theme="light"` (or `"da
 subtree; themes nest. Shadow tokens that use theme colours (`--cd-ring`, `--cd-focus-ring`, `--cd-accent-halo`,
 `--cd-select-ring`) are redeclared on every `[data-cd-theme]`, so a nested theme gets its own.
 
-`--cd-select-ring` reads `--cz` where the token is declared (on `:root` or the theme element), not on the selected
-node; for a canvas selection outline use the `.cd-sel` component.
+`--cd-select-ring` reads the canvas zoom `--cd-zoom` where the token is declared (on `:root` or the theme element), not
+on the selected node; for a canvas selection outline use the `.cd-sel` component, which reads `--cd-zoom` on itself.
+
+The package names only its own custom properties, all `--cd-*`, so the custom properties of a page never reach the
+components.
 
 ### Person colours
 
-Each of the eight people has a colour `--cd-person-N` and a text colour for that colour `--cd-person-N-on`. Set
-both, `--p` and `--pon`, on the badge, avatar or selection element itself, in your own stylesheet (an inline
-`style=""` attribute is refused by a CSP without `'unsafe-inline'`):
-
-```css
-.person-2 { --p: var(--cd-person-2); --pon: var(--cd-person-2-on); }
-```
+Each of the eight people has a colour `--cd-person-N` and a text colour for that colour `--cd-person-N-on`. Put the
+class `cd-person-N` on the badge, avatar or selection element itself; it sets both, so no inline `style=""` is
+needed (one is refused by a CSP without `'unsafe-inline'`). The attachment badges of the chat take
+`cd-badge-font`, `cd-badge-figma`, `cd-badge-image` or `cd-badge-other`.
 
 ```html
-<span class="cd-label cd-label--person cd-label--solid person-2">Anna</span>
-<span class="cd-ava person-2">AN</span>
-<div class="cd-sel cd-sel--person person-2"><span class="cd-sel__tag">Anna</span></div>
+<span class="cd-label cd-label--person cd-label--solid cd-person-2">Anna</span>
+<span class="cd-ava cd-person-2">AN</span>
+<div class="cd-sel cd-sel--person cd-person-2"><span class="cd-sel__tag">Anna</span></div>
 ```
 
-`--pon` is registered as not inherited (`@property`), so an element that sets only `--p` gets white text, never the
-text colour of another person set on an ancestor.
+Another colour goes in the same two properties, `--cd-p` (the colour) and `--cd-pon` (text on it), set on the
+element itself. `--cd-pon` is registered as not inherited (`@property`), so an element that sets only `--cd-p` gets
+white text, never the text colour of another person set on an ancestor.
+
+### In a canvas frame
+
+A canvas frame loads `tokens.css` and `components.css` over the Tailwind preflight of its template, without
+`base.css`. Components do not inherit the font or the text colour of the frame page: each root sets the font and
+colour of the system. An icon `svg` inside a component is 14 × 14 px, drawn by `currentColor` with a 2 px stroke, so
+a Lucide icon (`lucide-react`, 24 px by default) looks as in the catalog; the catalog sizes `i-9`, `i-11`, `i-12`,
+`i-16` work inside components too.
 
 ### Catalog
 
 `catalog/index.html` shows every token and every component state. It is built with the package and has no script,
-so it opens under `script-src 'none'`; it links `../dist/*.css`. Its icons are from Lucide (ISC, see
-[THIRD_PARTY.md](THIRD_PARTY.md)); the icons are a resource of the catalog, not an export of the package.
+so it opens under `script-src 'none'` and from the file system; it links `../dist/*.css`. Its icons are a resource
+of the catalog, not an export of the package: all but three are from Lucide (ISC, see
+[THIRD_PARTY.md](THIRD_PARTY.md)); `i-mark` is the CoDis mark, `i-stop` and `i-spark` were drawn for the catalog.
 
 ### In JavaScript
 

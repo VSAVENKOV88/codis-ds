@@ -93,8 +93,11 @@ function sections(doc, model, src) {
     }).join('');
   }
 
-  // People: a person colour is a token person-N with its badge text person-N-on (D1.5).
-  const people = g('person').rows.filter((t) => g('person').rows.some((o) => o.name === t.name + '-on'));
+  // People: a person colour is a token person-N with its badge text person-N-on (D1.5). A colour without its -on
+  // token refuses the build: the people table and the avatars draw the pair.
+  const prow = g('person').rows;
+  const people = prow.filter((t) => !t.name.endsWith('-on'));
+  for (const t of people) if (!prow.some((o) => o.name === t.name + '-on')) throw new Error(`catalog: person colour ${t.name} has no ${t.name}-on (badge text)`);
   const canvas = lit.themes.dark.canvas;
   out['ct-person'] = '<tr><th>цвет человека</th><th>рамка на холсте (≥3)</th><th>ближайший другой (ΔE)</th><th>текст бейджа (≥4.5)</th></tr>' +
     people.map((t) => {
@@ -102,11 +105,11 @@ function sections(doc, model, src) {
       const r1 = ratio(c, canvas), r2 = ratio(on, c);
       let near = null, nd = Infinity;
       for (const o of people) if (o !== t) { const d = dE(c, lit.primitives[o.name]); if (d < nd) { nd = d; near = o; } }
-      return '<tr><td><span class="cd-label cd-label--sm cd-label--person cd-label--solid" style="--p:var(--cd-' + t.name + ');--pon:var(--cd-' + t.name + '-on)">--cd-' +
+      return '<tr><td><span class="cd-label cd-label--sm cd-label--person cd-label--solid" style="--cd-p:var(--cd-' + t.name + ');--cd-pon:var(--cd-' + t.name + '-on)">--cd-' +
         t.name + ' ' + t.value + '</span></td><td class="mono">' + r1.toFixed(2) + ' ' + grade(r1, 3) + '</td><td class="mono">' + near.name + ' · ΔE ' +
         nd.toFixed(0) + '</td><td class="mono">' + r2.toFixed(2) + ' ' + grade(r2) + '</td></tr>';
     }).join('');
-  out['ava-persons'] = people.map((t, i) => '<span class="cd-ava cd-ava--24" style="--p:var(--cd-' + t.name + ');--pon:var(--cd-' + t.name + '-on)">' +
+  out['ava-persons'] = people.map((t, i) => '<span class="cd-ava cd-ava--24" style="--cd-p:var(--cd-' + t.name + ');--cd-pon:var(--cd-' + t.name + '-on)">' +
     String.fromCharCode(65 + i) + '</span>').join('');
 
   out['ty-app'] = g('text').rows.map((t) => '<div class="cat-type-row"><code><b>--cd-' + t.name + '</b>' + t.value + ' · ' + esc(t.desc) +

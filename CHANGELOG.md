@@ -13,3 +13,11 @@ fix without a visible effect is a patch, and a renamed or removed token or class
   `dist/tokens.mjs` with `dist/tokens.d.mts` (resolved values), `dist/tokens.json`.
 - `components.css`: 25 framework-free `cd-*` components; `base.css`: page reset, `.i` icon sizes, `.mono`.
 - `catalog/index.html`: the catalog of tokens and component states, built with the package, no script.
+- **Breaking** (against the earlier 0.1.0 drafts): the custom properties of the components are `--cd-p`, `--cd-pon`
+  and `--cd-zoom` (were `--p`, `--pon`, `--cz`); `--cd-select-ring` reads `--cd-zoom`.
+- Classes `cd-person-1…8` and `cd-badge-{font,figma,image,other}` set the person (badge) colour without `style=""`.
+- `.cd-select` (and `--mono`, `--chip`) has the border `--cd-border-strong` at rest, as `.cd-field`.
+- Switch and the bar handle of Selection react to a real pointer (`:hover`) and keyboard focus (`:focus-visible`).
+- Components keep the system font and colour, and icons inside them their size, stroke and colour, in a canvas frame
+  without `base.css`.
+- The catalog: the spark icon is drawn for the catalog; the build refuses a person colour without its `-on` token.

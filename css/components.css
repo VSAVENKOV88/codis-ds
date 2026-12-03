@@ -2,14 +2,26 @@
    Каждый компонент — один блок cd-* с модификаторами (--вариант) и частями (__часть). Состояния курсора в каталоге
    заданы .is-hover / .is-active / .is-focus — те же правила, что :hover / :active / :focus-visible. */
 [data-cd-theme]{color:var(--cd-text)}
+/* Кадр холста без base.css (там preflight Tailwind и свой шрифт страницы). Корни, у которых нет своего шрифта или
+   цвета, берут шрифт и цвет системы — те, что на странице CoDis даёт body из base.css; внутри другого компонента
+   (предок с классом cd-*) правило не действует, и они наследуют, как прежде. Indicator и Divider берут только
+   шрифт: Indicator рисует цветом окружения (currentColor), Divider цвета не рисует; начертание у них — как задал
+   браузер (<i> — курсив). */
+:is(.cd-switch,.cd-sec,.cd-composer,.cd-bar,.cd-btn-group,.cd-ava-group,.cd-progress,.cd-site,.cd-logo,.cd-guide,.cd-prop,.cd-steps):not(:where([class^="cd-"],[class*=" cd-"]) *){font:var(--cd-text-md) var(--cd-font-sans);color:var(--cd-text)}
+:is(.cd-ind,.cd-div):not(:where([class^="cd-"],[class*=" cd-"]) *){font:var(--cd-text-md) var(--cd-font-sans);font-style:revert}
+/* Иконка svg внутри компонента — 14 px, обводка 2 px цветом currentColor, как .i из base.css; размеры каталога
+   i-9/i-11/i-12/i-16 — так же. Нулевая специфичность по предку: правила компонентов и классы размера (в том числе
+   Tailwind кадра) её перекрывают; атрибуты width/height/stroke иконки lucide-react (24 px) — нет. */
+:where([class^="cd-"],[class*=" cd-"]) svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:where([class^="cd-"],[class*=" cd-"]) svg.i-12{width:12px;height:12px}:where([class^="cd-"],[class*=" cd-"]) svg.i-16{width:16px;height:16px}:where([class^="cd-"],[class*=" cd-"]) svg.i-11{width:11px;height:11px}:where([class^="cd-"],[class*=" cd-"]) svg.i-9{width:9px;height:9px}
 @keyframes cd-spin{to{transform:rotate(360deg)}}
 @keyframes cd-pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes cd-shimmer{from{background-position:-200px 0}to{background-position:200px 0}}
 
 /* ---------- 1 Label ← chip · status · tag · badge · pbadge · save · «AI is drawing» ---------- */
-/* Текст на цвете человека (--pon) задаётся на том же элементе, что --p, и не наследуется: бейдж или аватар
-   с одним --p внутри элемента с чужим --pon берёт белый по умолчанию, а не текст чужого человека. */
-@property --pon{syntax:"*";inherits:false}
+/* Текст на цвете человека (--cd-pon) задаётся на том же элементе, что --cd-p, и не наследуется: бейдж или аватар
+   с одним --cd-p внутри элемента с чужим --cd-pon берёт белый по умолчанию, а не текст чужого человека. */
+@property --cd-pon{syntax:"*";inherits:false}
 .cd-label{--lc:var(--cd-text-2);--lb:var(--cd-surface-raised);--ld:var(--cd-border-strong);display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:var(--cd-r-sm);border:1px solid var(--ld);background:var(--lb);color:var(--lc);font:var(--cd-text-xs) var(--cd-font-mono);white-space:nowrap;flex:none;vertical-align:middle;min-width:0}
 .cd-label--sm{height:20px;padding:0 6px;font-size:10px;gap:5px}
 .cd-label--pill{border-radius:var(--cd-r-full)}
@@ -18,7 +30,7 @@
 .cd-label--ok{--lc:var(--cd-ok);--ld:var(--cd-border)}
 .cd-label--warn{--lc:var(--cd-warn);--lb:var(--cd-warn-bg);--ld:var(--cd-warn-border)}
 .cd-label--err{--lc:var(--cd-err);--lb:var(--cd-err-bg);--ld:var(--cd-err-border)}
-.cd-label--person{--lc:var(--p);--ld:var(--p);--lon:var(--pon)}
+.cd-label--person{--lc:var(--cd-p);--ld:var(--cd-p);--lon:var(--cd-pon)}
 .cd-label.cd-label--soft{border-color:transparent;background:var(--cd-row-selected)}
 .cd-label.cd-label--solid{border-color:transparent;background:var(--lc);color:var(--lon,var(--cd-white));font-family:var(--cd-font-sans);font-weight:var(--cd-w-semibold);font-size:11px}
 .cd-label--lime.cd-label--solid{--lon:var(--cd-on-lime)}
@@ -83,7 +95,7 @@
 .cd-ind{display:inline-block;flex:none;vertical-align:middle}
 .cd-ind--spin{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:cd-spin var(--cd-spin) linear infinite;opacity:.9}
 .cd-ind--spin.cd-ind--xs{width:10px;height:10px;border-width:1.5px}.cd-ind--spin.cd-ind--md{width:14px;height:14px}.cd-ind--spin.cd-ind--lg{width:16px;height:16px}
-.cd-ind--dot,.cd-ind--pulse{width:6px;height:6px;border-radius:50%;background:var(--p,currentColor)}
+.cd-ind--dot,.cd-ind--pulse{width:6px;height:6px;border-radius:50%;background:var(--cd-p,currentColor)}
 .cd-ind--pulse{animation:cd-pulse var(--cd-pulse) ease-in-out infinite}
 .cd-ind--ring{position:absolute;inset:3px;border-radius:50%;border:2px solid var(--cd-border-strong);border-top-color:var(--cd-accent);animation:cd-spin var(--cd-spin) linear infinite;pointer-events:none}
 .cd-ind--shimmer{display:block;height:10px;border-radius:var(--cd-r-xs);background:var(--cd-field) linear-gradient(90deg,transparent,var(--cd-pine-750),transparent) no-repeat;background-size:200px 100%;animation:cd-shimmer var(--cd-shimmer) linear infinite}
@@ -146,7 +158,7 @@
 .cd-row--24{min-height:24px;padding:0 6px 0 calc(4px + var(--indent) * 12px);gap:4px;color:var(--cd-text-2)}
 .cd-row--mono{font-family:var(--cd-font-mono)}
 .cd-row--two{align-items:flex-start;padding-top:5px;padding-bottom:5px}
-.cd-row .i{color:var(--cd-text-3)}
+.cd-row .i,.cd-row svg{color:var(--cd-text-3)}
 .cd-row:hover,.cd-row.is-hover{background:var(--cd-field);color:var(--cd-text)}
 .cd-row.is-selected,.cd-row[aria-selected="true"]{background:var(--cd-row-selected);color:var(--cd-text)}
 .cd-row.is-focus{box-shadow:inset 0 0 0 1px var(--cd-accent)}
@@ -155,27 +167,27 @@
 .cd-row.is-busy{cursor:progress;color:var(--cd-text-3)}
 .cd-row.is-hidden{color:var(--cd-text-3);font-style:italic}
 .cd-row:disabled,.cd-row.is-disabled{color:var(--cd-disabled-text);cursor:not-allowed;background:none}
-.cd-row--danger,.cd-row--danger .i{color:var(--cd-err)}
+.cd-row--danger,.cd-row--danger .i,.cd-row--danger svg{color:var(--cd-err)}
 .cd-row--danger:hover,.cd-row--danger.is-hover{background:var(--cd-err-bg);color:var(--cd-err)}
 .cd-row__car{width:14px;height:14px;display:flex;align-items:center;justify-content:center;color:var(--cd-text-3);flex:none;transition:transform var(--cd-dur-fast) var(--cd-ease)}
 .cd-row__car.is-open{transform:rotate(90deg)}
 .cd-row__car.is-none{visibility:hidden}
 .cd-row__ic{display:flex;color:var(--cd-text-3);flex:none}
-.cd-row__ic--inst,.cd-row__ic--inst .i{color:var(--cd-accent)}
+.cd-row__ic--inst,.cd-row__ic--inst .i,.cd-row__ic--inst svg{color:var(--cd-accent)}
 .cd-row__thumb{width:48px;height:32px;border-radius:var(--cd-r-sm);background:var(--cd-pine-60);box-shadow:var(--cd-ring);flex:none;overflow:hidden;position:relative}
 .cd-row__thumb::after{content:"";position:absolute;left:5px;right:14px;top:6px;height:4px;border-radius:2px;background:var(--cd-pine-100)}
 .cd-row__main{flex:1;min-width:0}
 .cd-row__t{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cd-row__m{font:var(--cd-text-2xs) var(--cd-font-mono);color:var(--cd-text-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cd-row__end{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--cd-text-3);flex:none}
-.cd-row__check{visibility:hidden}.cd-row__check.i{color:var(--cd-accent)}
+.cd-row__check{visibility:hidden}.cd-row__check.i,svg.cd-row__check{color:var(--cd-accent)}
 .cd-row[aria-checked="true"] .cd-row__check{visibility:visible}
 .cd-row__acts{display:none;gap:2px;flex:none}
 .cd-row:hover .cd-row__acts,.cd-row.is-hover .cd-row__acts{display:flex}
 
 /* ---------- 7 Select ← select field/pill/chip · combobox · имя холста ---------- */
-.cd-select{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;height:var(--cd-h-row);padding:0 var(--cd-space-2);border-radius:var(--cd-r-sm);border:1px solid var(--cd-border);background:var(--cd-field);color:var(--cd-text);font:var(--cd-text-xs) var(--cd-font-sans);cursor:pointer;text-align:left;white-space:nowrap;min-width:0}
-.cd-select .i{color:var(--cd-text-3)}
+.cd-select{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;height:var(--cd-h-row);padding:0 var(--cd-space-2);border-radius:var(--cd-r-sm);border:1px solid var(--cd-border-strong);background:var(--cd-field);color:var(--cd-text);font:var(--cd-text-xs) var(--cd-font-sans);cursor:pointer;text-align:left;white-space:nowrap;min-width:0}
+.cd-select .i,.cd-select svg{color:var(--cd-text-3)}
 .cd-select__v{overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
 .cd-select:hover,.cd-select.is-hover{border-color:var(--cd-border-strong)}
 .cd-select:focus-visible,.cd-select.is-focus,.cd-select[aria-expanded="true"]{border-color:var(--cd-focus);box-shadow:0 0 0 1px var(--cd-focus);outline:0}
@@ -250,24 +262,28 @@
 .cd-surface--canvas{border:0;border-radius:0;background:var(--cd-canvas) radial-gradient(var(--cd-canvas-dot) 1px,transparent 1px) 0 0/18px 18px;overflow:hidden}
 
 /* ---------- 10 Selection ← selbox · frame is-selected/is-person/is-hl/is-lift · ручки ---------- */
-.cd-sel{--p:var(--cd-select);position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;box-shadow:0 0 0 calc(2px / var(--cz,1)) var(--p)}
+.cd-sel{--cd-p:var(--cd-select);position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;box-shadow:0 0 0 calc(2px / var(--cd-zoom,1)) var(--cd-p)}
 .cd-sel--hover{box-shadow:0 0 0 1px var(--cd-hover-outline)}
 .cd-sel--focus{box-shadow:0 0 0 1px var(--cd-border-strong)}
-.cd-sel--hl{box-shadow:0 0 0 2px var(--p),0 0 0 6px var(--cd-select-soft)}
-.cd-sel--person{box-shadow:0 0 0 2px var(--cd-bg),0 0 0 4px var(--p);--son:var(--pon,var(--cd-white))}
-.cd-sel--lift{box-shadow:0 0 0 2px var(--p),var(--cd-shadow-pop)}
-.cd-sel--layer{inset:auto;box-shadow:0 0 0 1.5px var(--p)}
+.cd-sel--hl{box-shadow:0 0 0 2px var(--cd-p),0 0 0 6px var(--cd-select-soft)}
+.cd-sel--person{box-shadow:0 0 0 2px var(--cd-bg),0 0 0 4px var(--cd-p);--son:var(--cd-pon,var(--cd-white))}
+.cd-sel--lift{box-shadow:0 0 0 2px var(--cd-p),var(--cd-shadow-pop)}
+.cd-sel--layer{inset:auto;box-shadow:0 0 0 1.5px var(--cd-p)}
 .cd-sel--layer.cd-sel--hover{box-shadow:0 0 0 1px var(--cd-hover-outline)}
 .cd-sel--focus{box-shadow:0 0 0 1px var(--cd-border-strong)}
-.cd-sel--inst{box-shadow:0 0 0 1.5px var(--p),0 0 0 3px var(--cd-select-soft)}
-.cd-sel__tag{position:absolute;left:-1.5px;top:-17px;height:15px;padding:0 4px;background:var(--p);color:var(--cd-text-on-accent);font:10px/15px var(--cd-font-mono);border-radius:2px 2px 0 0;white-space:nowrap}
+.cd-sel--inst{box-shadow:0 0 0 1.5px var(--cd-p),0 0 0 3px var(--cd-select-soft)}
+.cd-sel__tag{position:absolute;left:-1.5px;top:-17px;height:15px;padding:0 4px;background:var(--cd-p);color:var(--cd-text-on-accent);font:10px/15px var(--cd-font-mono);border-radius:2px 2px 0 0;white-space:nowrap}
 .cd-sel--person .cd-sel__tag{color:var(--son)}
-.cd-sel__handle{position:absolute;width:8px;height:8px;background:var(--cd-white);border:1.5px solid var(--p);border-radius:var(--cd-r-xs);pointer-events:auto}
+.cd-sel__handle{position:absolute;width:8px;height:8px;background:var(--cd-white);border:1.5px solid var(--cd-p);border-radius:var(--cd-r-xs);pointer-events:auto}
 .cd-sel__handle--bar{width:40px;height:6px;border:0;border-radius:3px;background:var(--cd-pine-500)}
-.cd-sel__handle--bar.is-hover{background:var(--cd-accent)}
+.cd-sel__handle--bar:hover,.cd-sel__handle--bar.is-hover{background:var(--cd-accent)}
+
+/* Цвет человека и бейджа классом: ставит --cd-p/--cd-pon на сам элемент (метка, аватар, выделение) — без style="" (строгая CSP, правило кадра «без style={{}}»). Стоят после .cd-sel{--cd-p:…}: класс человека на выделении перекрывает цвет выделения по умолчанию. */
+.cd-person-1{--cd-p:var(--cd-person-1);--cd-pon:var(--cd-person-1-on)}.cd-person-2{--cd-p:var(--cd-person-2);--cd-pon:var(--cd-person-2-on)}.cd-person-3{--cd-p:var(--cd-person-3);--cd-pon:var(--cd-person-3-on)}.cd-person-4{--cd-p:var(--cd-person-4);--cd-pon:var(--cd-person-4-on)}.cd-person-5{--cd-p:var(--cd-person-5);--cd-pon:var(--cd-person-5-on)}.cd-person-6{--cd-p:var(--cd-person-6);--cd-pon:var(--cd-person-6-on)}.cd-person-7{--cd-p:var(--cd-person-7);--cd-pon:var(--cd-person-7-on)}.cd-person-8{--cd-p:var(--cd-person-8);--cd-pon:var(--cd-person-8-on)}
+.cd-badge-font{--cd-p:var(--cd-badge-font)}.cd-badge-figma{--cd-p:var(--cd-badge-figma)}.cd-badge-image{--cd-p:var(--cd-badge-image)}.cd-badge-other{--cd-p:var(--cd-badge-other)}
 
 /* ---------- 11 Avatar ← ava · mono-ava · ava--square · стопка ---------- */
-.cd-ava{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:var(--cd-r-md);background:var(--p,var(--cd-pine-750));color:var(--pon,var(--cd-white));font:var(--cd-w-semibold) 11px/1 var(--cd-font-mono);flex:none;position:relative}
+.cd-ava{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:var(--cd-r-md);background:var(--cd-p,var(--cd-pine-750));color:var(--cd-pon,var(--cd-white));font:var(--cd-w-semibold) 11px/1 var(--cd-font-mono);flex:none;position:relative}
 .cd-ava--24{width:24px;height:24px;font-size:10px}.cd-ava--22{width:22px;height:22px;font-size:10px}.cd-ava--20{width:20px;height:20px;font-size:10px}.cd-ava--18{width:18px;height:18px;font-size:10px;font-weight:var(--cd-w-regular)}
 .cd-ava--neutral{background:var(--cd-pine-750);color:var(--cd-pine-120)}
 button.cd-ava{cursor:pointer}
@@ -321,9 +337,9 @@ button.cd-ava{cursor:pointer}
 .cd-switch::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--cd-pine-120);transition:transform var(--cd-dur-base) var(--cd-ease)}
 .cd-switch[aria-checked="true"]{background:var(--cd-accent)}
 .cd-switch[aria-checked="true"]::after{transform:translateX(12px);background:var(--cd-on-lime)}
-.cd-switch.is-hover{background:var(--cd-pine-500)}
-.cd-switch[aria-checked="true"].is-hover{background:var(--cd-accent-hover)}
-.cd-switch.is-focus{outline:2px solid var(--cd-focus);outline-offset:2px}
+.cd-switch:hover:not(:disabled),.cd-switch.is-hover{background:var(--cd-pine-500)}
+.cd-switch[aria-checked="true"]:hover:not(:disabled),.cd-switch[aria-checked="true"].is-hover{background:var(--cd-accent-hover)}
+.cd-switch:focus-visible,.cd-switch.is-focus{outline:2px solid var(--cd-focus);outline-offset:2px}
 .cd-switch:disabled{background:var(--cd-disabled-bg);cursor:not-allowed}.cd-switch:disabled::after{background:var(--cd-disabled-text)}
 /* Progress */
 .cd-progress{height:4px;border-radius:2px;background:var(--cd-field);overflow:hidden}
