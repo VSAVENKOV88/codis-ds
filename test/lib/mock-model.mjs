@@ -100,28 +100,43 @@ export function expectedStaticScopes() {
 // Literal value of every name as seen inside one theme of the expected model (see resolveIn).
 export const resolvedTheme = (theme, keep) => resolveIn(expectedScopes(), theme, keep);
 
-// Expected css/components.css and css/base.css as rule lists: the mock components.css with delta.css applied
-// (replace inside the rule body, add before a rule, the global rules moved in order to base.css).
-export function expectedCssRules() {
+// Expected css/components.css and css/base.css as rule lists: the mock components.css with delta.css applied — a
+// selector replaced (selectorReplace, exact selector text), declarations replaced inside the rule body (replace),
+// rules added before or after a rule of the mock (add), the global rules moved in order to base.css, and the custom properties
+// renamed in every body and @property prelude (rename, whole names only). `withoutFrame` leaves out the entries
+// marked "frame" (the frame contract, K12 ds-0b1): the approved look before it.
+export const renameProps = (text) => {
+  let out = text;
+  for (const [from, to] of Object.entries(delta.css.rename?.props || {})) out = out.replace(new RegExp('(?<![\\w-])' + from + '(?![\\w-])', 'g'), to);
+  return out;
+};
+export function expectedCssRules({ withoutFrame = false } = {}) {
   const mock = parseRules(read('components.css'));
   const move = new Set(delta.css.moveToBase);
+  const take = (x) => !(withoutFrame && x.frame);
+  const adds = (delta.css.add || []).filter(take), reps = delta.css.replace.filter(take), sels = (delta.css.selectorReplace || []).filter(take);
   const errs = [], comp = [], base = [], used = new Set();
+  const ren = (r) => ({ ...r, selector: r.selector.startsWith('@property') ? renameProps(r.selector) : r.selector, body: r.body == null ? r.body : renameProps(r.body) });
   for (const r of mock) {
-    for (const a of delta.css.add || []) {
-      if (r.at.length === 0 && r.selector === a.before.replace(/\{$/, '')) { comp.push(...parseRules(a.rule)); used.add(a.id); }
+    for (const a of adds) {
+      if (a.before && r.at.length === 0 && r.selector === a.before.replace(/\{$/, '')) { comp.push(...parseRules(a.rule).map(ren)); used.add(a.id); }
     }
-    let body = r.body;
-    for (const x of delta.css.replace) {
+    let body = r.body, selector = r.selector;
+    for (const x of reps) {
       if (r.at.length === 0 && r.selector === x.selector) {
         if (!body.includes(x.from)) errs.push(`delta ${x.id}: "${x.from}" not in mock ${x.selector}`);
         body = body.replace(x.from, x.to);
         used.add(x.id);
       }
     }
-    const rr = { ...r, body };
+    for (const x of sels) if (r.at.length === 0 && r.selector === x.from) { selector = x.to; used.add(x.id); }
+    const rr = ren({ ...r, selector, body });
     if (r.at.length === 0 && move.has(r.selector)) base.push(rr); else comp.push(rr);
+    for (const a of adds) {
+      if (a.after && r.at.length === 0 && r.selector === a.after) { comp.push(...parseRules(a.rule).map(ren)); used.add(a.id); }
+    }
   }
-  for (const x of [...delta.css.replace, ...(delta.css.add || [])]) if (!used.has(x.id)) errs.push(`delta ${x.id}: its rule is not in the mock`);
+  for (const x of [...reps, ...adds, ...sels]) if (!used.has(x.id)) errs.push(`delta ${x.id}: its rule is not in the mock`);
   if (base.length !== move.size) errs.push(`mock has ${base.length} of ${move.size} rules to move`);
   return { comp, base, errs };
 }

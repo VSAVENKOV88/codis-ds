@@ -51,7 +51,7 @@ if (v.check(b.code === 0, 'build failed: ' + b.out.slice(-1500))) {
       v.check(JSON.stringify(r.cells) === JSON.stringify(w.cells), `people row ${i + 1}: ${JSON.stringify(r.cells)}\n    expected ${JSON.stringify(w.cells)}`);
       v.check(r.color === w.color, `people row ${i + 1}: badge text ${r.color}, expected ${w.color}`);
     });
-    v.check(/свои: stop/.test(g.icons) && /Lucide/.test(g.icons), `icons note: ${JSON.stringify(g.icons)}`);
+    v.check(/свои: [^;]*\bspark\b[^;]*\bstop\b/.test(g.icons) && /Lucide/.test(g.icons), `icons note: ${JSON.stringify(g.icons)}`);
   } finally { await browser.close(); await srv.close(); }
 }
 v.finish();

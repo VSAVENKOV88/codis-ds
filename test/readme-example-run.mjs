@@ -1,12 +1,14 @@
 // Coordinator decision 3 (README) and analyst.check G6, tester's guard: the person-colour example of README.md works
-// as written on a page with a strict CSP. The ```css block of "### Person colours" is the consumer's own stylesheet
-// (a file, linked), the ```html block is the body; dist/tokens.css and dist/components.css are linked; the page is
+// as written on a page with a strict CSP. K10/K11 (ds-0b1): the example uses the package classes cd-person-N (no
+// custom property, no own stylesheet); a ```css block in the section, if any, is the consumer's own stylesheet (a
+// file, linked). The ```html block is the body; dist/tokens.css and dist/components.css are linked; the page is
 // served with "default-src 'none'; style-src 'self'; script-src 'self'" (no 'unsafe-inline'). In Chromium and WebKit:
 // zero securitypolicyviolation events (listener = init script, a control page proves it), the solid badge and the
 // avatar take the person's colour as background and its -on colour as text, the selection tag takes the -on colour
 // (D2.5). The example is written for one person; the guard repeats it for each of the eight (the number replaced),
-// so both kinds of text colour (white and dark -on) are met and a rule that falls back to either is caught. Statically: no html block of README carries an inline style="" attribute, and the installer paragraph
-// names dist/tokens.css, dist/components.css and dist/base.css (G6).
+// so both kinds of text colour (white and dark -on) are met and a rule that falls back to either is caught. Statically: no html block of README carries an inline style="" attribute, the section names
+// no custom property outside --cd-* (K10), and the installer paragraph names dist/tokens.css, dist/components.css and
+// dist/base.css (G6).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -20,12 +22,13 @@ for (const h of blocks(readme, 'html')) v.check(!/\sstyle\s*=/i.test(h), `README
 const inst = readme.split(/\n\s*\n/).find((p) => /installer/i.test(p) && /\.css/.test(p)) || '';
 for (const f of ['dist/tokens.css', 'dist/components.css', 'dist/base.css']) v.check(inst.includes(f), `README installer paragraph does not name ${f}: ${JSON.stringify(inst.slice(0, 200))}`);
 const sec = readme.split(/\n### /).find((s) => s.startsWith('Person colours')) || '';
-const css = blocks(sec, 'css')[0], html = blocks(sec, 'html')[0];
-if (v.check(css && html, 'README "### Person colours" has no ```css or ```html example')) {
-  const n = /--p:\s*var\(--cd-person-(\d)\)/.exec(css)?.[1];
+const css = blocks(sec, 'css')[0] || '', html = blocks(sec, 'html')[0];
+v.check(!/(?<![\w-])--(?!cd-)[\w-]+\s*:/.test(sec), 'README "### Person colours" sets a custom property outside --cd-*');
+if (v.check(html, 'README "### Person colours" has no ```html example')) {
+  const n = /\bcd-person-(\d)\b/.exec(html)?.[1];
   const dir = tmp('readme');
   const b = buildPackage(dir);
-  if (v.check(n && b.code === 0, 'person number not found in the README css, or build failed: ' + b.out.slice(-1500))) {
+  if (v.check(n && b.code === 0, 'no cd-person-N class in the README html, or build failed: ' + b.out.slice(-1500))) {
     const { tokens } = await import(pathToFileURL(join(dir, 'dist', 'tokens.mjs')).href);
     const rgb = (h) => { h = h.replace('#', ''); return `rgb(${[0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)).join(', ')})`; };
     const people = [1, 2, 3, 4, 5, 6, 7, 8];

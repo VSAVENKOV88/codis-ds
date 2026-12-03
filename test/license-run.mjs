@@ -52,4 +52,27 @@ for (const s of symbols) {
   if (src.startsWith('lucide:')) v.check(third.includes('`' + src.slice(7) + '`'), `symbol ${id}: Lucide icon ${src.slice(7)} not named in THIRD_PARTY.md`);
 }
 v.info(`${symbols.length} icons`);
+
+// K2 (ds-0b1): the Lucide list of THIRD_PARTY.md is exactly the set of lucide:* icons of the sprite (an icon that
+// left the sprite leaves the notice too); THIRD_PARTY.md and the "### Catalog" section of README.md name every icon
+// that is not from Lucide (codis, own) by its symbol id, so neither says the icons are all from Lucide.
+const used = new Set(symbols.map((s) => /\bdata-src="lucide:([a-z0-9-]+)"/.exec(s)?.[1]).filter(Boolean));
+const listed = new Set([.../Icons used:\s*([^\n]*)/.exec(third)?.[1].matchAll(/`([a-z0-9-]+)`/g) || []].map((m) => m[1]));
+for (const n of listed) v.check(used.has(n), `THIRD_PARTY.md names Lucide icon ${n}, which no symbol of the sprite uses`);
+for (const n of used) v.check(listed.has(n), `THIRD_PARTY.md "Icons used" does not list ${n}`);
+let readme = '';
+try { readme = readFileSync(join(ROOT, 'README.md'), 'utf8'); } catch { v.fail('README.md missing'); }
+const catalogSec = readme.split(/\n### /).find((s) => s.startsWith('Catalog')) || '';
+const notLucide = symbols.filter((s) => !/\bdata-src="lucide:/.test(s)).map((s) => /\bid="([^"]+)"/.exec(s)?.[1]);
+for (const id of notLucide) {
+  v.check(third.includes('`' + id + '`'), `THIRD_PARTY.md does not name the non-Lucide icon ${id}`);
+  v.check(catalogSec.includes('`' + id + '`'), `README "### Catalog" does not name the non-Lucide icon ${id}`);
+}
+
+// K12 (ds-0b1): the compiled Tailwind preflight of the frame-page guard is third-party (MIT, Tailwind Labs); the fixture
+// carries its license notice verbatim.
+let pre = '';
+try { pre = readFileSync(join(ROOT, 'test', 'fixtures', 'frame', 'tailwind-preflight-3.4.19.css'), 'utf8'); } catch { v.fail('test/fixtures/frame/tailwind-preflight-3.4.19.css missing'); }
+if (pre) v.check(pre.includes(MIT.replace('Copyright (c) <YEAR> <HOLDER>', 'Copyright (c) Tailwind Labs, Inc.')), 'Tailwind preflight fixture has no verbatim MIT notice of Tailwind Labs');
+v.info(`${used.size} Lucide icons, not from Lucide: ${notLucide.join(', ')}`);
 v.finish();

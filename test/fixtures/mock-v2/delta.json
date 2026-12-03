@@ -1,5 +1,5 @@
 {
-  "$comment": "Machine form of ds-0a/delta-M.md (D1 tokens, D2 css, D3 catalog). Expected package = mock v2 (fixture files) + this delta. Aliases are in mock form {name}.",
+  "$comment": "Machine form of ds-0a/delta-M.md (D1 tokens, D2 css, D3 catalog), additions of ds-0a2 and ds-0b1. Expected package = mock v2 (fixture files) + this delta. Aliases are in mock form {name}.",
   "tokens": {
     "add": [
       {
@@ -99,6 +99,14 @@
         "from": "#A9744A",
         "to": "#C026D3",
         "description": "было #A9744A (белый текст 3.97:1) → #C026D3, решение 2026-12-03"
+      },
+      {
+        "id": "D1.6",
+        "name": "select-ring",
+        "scope": "themed",
+        "from": "0 0 0 calc(2px / var(--cz,1)) var(--cd-select)",
+        "to": "0 0 0 calc(2px / var(--cd-zoom,1)) var(--cd-select)",
+        "description": "выделение на холсте"
       }
     ],
     "newGroups": [
@@ -161,6 +169,12 @@
         "selector": ".cd-sel--person .cd-sel__tag",
         "from": "color:var(--cd-white)",
         "to": "color:var(--son)"
+      },
+      {
+        "id": "D2.8 (ds-0b1 K3, owner 2026-12-03 answer 2)",
+        "selector": ".cd-select",
+        "from": "border:1px solid var(--cd-border)",
+        "to": "border:1px solid var(--cd-border-strong)"
       }
     ],
     "add": [
@@ -168,8 +182,85 @@
         "id": "D2.6",
         "before": ".cd-label{",
         "rule": "@property --pon{syntax:\"*\";inherits:false}"
+      },
+      {
+        "id": "D2.10 (ds-0b1 K11, coordinator decision 7)",
+        "before": ".cd-ava{",
+        "rule": ".cd-person-1{--cd-p:var(--cd-person-1);--cd-pon:var(--cd-person-1-on)}.cd-person-2{--cd-p:var(--cd-person-2);--cd-pon:var(--cd-person-2-on)}.cd-person-3{--cd-p:var(--cd-person-3);--cd-pon:var(--cd-person-3-on)}.cd-person-4{--cd-p:var(--cd-person-4);--cd-pon:var(--cd-person-4-on)}.cd-person-5{--cd-p:var(--cd-person-5);--cd-pon:var(--cd-person-5-on)}.cd-person-6{--cd-p:var(--cd-person-6);--cd-pon:var(--cd-person-6-on)}.cd-person-7{--cd-p:var(--cd-person-7);--cd-pon:var(--cd-person-7-on)}.cd-person-8{--cd-p:var(--cd-person-8);--cd-pon:var(--cd-person-8-on)}.cd-badge-font{--cd-p:var(--cd-badge-font)}.cd-badge-figma{--cd-p:var(--cd-badge-figma)}.cd-badge-image{--cd-p:var(--cd-badge-image)}.cd-badge-other{--cd-p:var(--cd-badge-other)}"
+      },
+      {
+        "id": "D2.11 roots (ds-0b1 K12)",
+        "frame": true,
+        "after": "[data-cd-theme]",
+        "rule": ":is(.cd-switch,.cd-sec,.cd-composer,.cd-bar,.cd-btn-group,.cd-ava-group,.cd-progress,.cd-site,.cd-logo,.cd-guide,.cd-prop,.cd-steps):not(:where([class^=\"cd-\"],[class*=\" cd-\"]) *){font:var(--cd-text-md) var(--cd-font-sans);color:var(--cd-text)}:is(.cd-ind,.cd-div):not(:where([class^=\"cd-\"],[class*=\" cd-\"]) *){font:var(--cd-text-md) var(--cd-font-sans);font-style:revert}"
+      },
+      {
+        "id": "D2.12 icons (ds-0b1 K12b, closure G3)",
+        "frame": true,
+        "after": "[data-cd-theme]",
+        "rule": ":where([class^=\"cd-\"],[class*=\" cd-\"]) svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}:where([class^=\"cd-\"],[class*=\" cd-\"]) svg.i-12{width:12px;height:12px}:where([class^=\"cd-\"],[class*=\" cd-\"]) svg.i-16{width:16px;height:16px}:where([class^=\"cd-\"],[class*=\" cd-\"]) svg.i-11{width:11px;height:11px}:where([class^=\"cd-\"],[class*=\" cd-\"]) svg.i-9{width:9px;height:9px}"
       }
-    ]
+    ],
+    "selectorReplace": [
+      {
+        "id": "D2.9 handle (ds-0b1 K13)",
+        "from": ".cd-sel__handle--bar.is-hover",
+        "to": ".cd-sel__handle--bar:hover,.cd-sel__handle--bar.is-hover"
+      },
+      {
+        "id": "D2.9 switch hover (ds-0b1 K13)",
+        "from": ".cd-switch.is-hover",
+        "to": ".cd-switch:hover:not(:disabled),.cd-switch.is-hover"
+      },
+      {
+        "id": "D2.9 switch on hover (ds-0b1 K13)",
+        "from": ".cd-switch[aria-checked=\"true\"].is-hover",
+        "to": ".cd-switch[aria-checked=\"true\"]:hover:not(:disabled),.cd-switch[aria-checked=\"true\"].is-hover"
+      },
+      {
+        "id": "D2.9 switch focus (ds-0b1 K13)",
+        "from": ".cd-switch.is-focus",
+        "to": ".cd-switch:focus-visible,.cd-switch.is-focus"
+      },
+      {
+        "id": "D2.13 row icon (ds-0b1 K12b)",
+        "frame": true,
+        "from": ".cd-row .i",
+        "to": ".cd-row .i,.cd-row svg"
+      },
+      {
+        "id": "D2.13 row danger icon (ds-0b1 K12b)",
+        "frame": true,
+        "from": ".cd-row--danger,.cd-row--danger .i",
+        "to": ".cd-row--danger,.cd-row--danger .i,.cd-row--danger svg"
+      },
+      {
+        "id": "D2.13 row instance icon (ds-0b1 K12b)",
+        "frame": true,
+        "from": ".cd-row__ic--inst,.cd-row__ic--inst .i",
+        "to": ".cd-row__ic--inst,.cd-row__ic--inst .i,.cd-row__ic--inst svg"
+      },
+      {
+        "id": "D2.13 row check (ds-0b1 K12b)",
+        "frame": true,
+        "from": ".cd-row__check.i",
+        "to": ".cd-row__check.i,svg.cd-row__check"
+      },
+      {
+        "id": "D2.13 select icon (ds-0b1 K12b)",
+        "frame": true,
+        "from": ".cd-select .i",
+        "to": ".cd-select .i,.cd-select svg"
+      }
+    ],
+    "rename": {
+      "id": "D2.7 (ds-0b1 K10, coordinator decision 8)",
+      "props": {
+        "--p": "--cd-p",
+        "--pon": "--cd-pon",
+        "--cz": "--cd-zoom"
+      }
+    }
   },
   "catalog": {
     "$comment": "D3: the catalog page. markupPon adds the text colour of a person (D1.5, D2.2) next to --p on the elements that draw text on the person colour; remove lists what D3.1-D3.4 take out of the mock page; scriptReplace keeps the mock people loop on the person colours (the -on tokens of D1.5 are text colours, not people); personTable is D3.5/D3.6 (checked by catalog-content, not against the mock).",
@@ -246,6 +337,14 @@
         "from": "var P = T.groups.filter(function(g){return g.id==='person';})[0].tokens;",
         "to": "var P = T.groups.filter(function(g){return g.id==='person';})[0].tokens.filter(function(t){ return !/-on$/.test(t[0]); });"
       }
-    ]
+    ],
+    "renameProps": {
+      "id": "D3.13 (ds-0b1 K10)",
+      "props": {
+        "--p": "--cd-p",
+        "--pon": "--cd-pon",
+        "--cz": "--cd-zoom"
+      }
+    }
   }
 }

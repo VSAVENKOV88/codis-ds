@@ -8,9 +8,15 @@ import { read, delta, expectedTokenDoc, expectedCssRules } from './mock-model.mj
 import { serializeRules } from './css.mjs';
 
 export const STATE_SELECTOR = '#components .cat-st, #components .cat-mx > button, #components .cat-mx > a';
+// The examples section (catalog-src/ex.html: screens assembled from the components) is compared whole, one root per
+// example (K5, ds-0b1).
+export const EX_IDS = ['ex-a', 'ex-b', 'ex-c'];
 // Containers the mock catalog script fills (K2); ct-person is checked against D3.5/D3.6 separately.
 export const GEN_IDS = ['tok-total', 'tok-colors', 'ct-dark', 'ct-light', 'ty-app', 'ty-site', 'ty-font', 'sp-space', 'sp-h', 'rad',
   'sh-dark', 'sh-light', 'mo', 'zl', 'ava-persons'];
+// Custom properties that components read and the page sets on the element itself (README "Person colours",
+// "Themes"): inputs of the components, not tokens — never declared in tokens.css, empty on :root (K10, ds-0b1).
+export const INPUT_PROPS = ['--cd-p', '--cd-pon', '--cd-zoom'];
 export const CATALOG_CSP = "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; base-uri 'none'";
 
 // Icon placeholders of the mock sources, expanded as mock-v2/build.mjs does.
@@ -39,7 +45,7 @@ function catalogScript() {
   return s;
 }
 
-// Runs in the page: delta.catalog applied to the mock DOM (markupPon, remove).
+// Runs in the page: delta.catalog applied to the mock DOM (markupPon, renameProps, remove).
 export function applyCatalogDelta(c) {
   const p = c.markupPon;
   for (const el of document.querySelectorAll('[style*="--p:var(--cd-person-"]')) {
@@ -47,6 +53,13 @@ export function applyCatalogDelta(c) {
     const st = el.getAttribute('style');
     if (/--pon:/.test(st)) continue;
     el.setAttribute('style', st.replace(/--p:var\(--cd-person-(\d+)\)/, (m, n) => p.to.replaceAll('{n}', n)));
+  }
+  // K10 (ds-0b1): the custom properties of the components carry their --cd-* names in the markup too.
+  const ren = Object.entries(c.renameProps?.props || {});
+  for (const el of document.querySelectorAll('[style]')) {
+    let st = el.getAttribute('style');
+    for (const [from, to] of ren) st = st.replace(new RegExp('(?<![\\w-])' + from + '(?![\\w-])', 'g'), to);
+    if (st !== el.getAttribute('style')) el.setAttribute('style', st);
   }
   for (const r of c.remove) {
     for (const el of document.querySelectorAll(r.selector)) {
