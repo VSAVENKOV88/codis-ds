@@ -70,7 +70,9 @@ white text, never the text colour of another person set on an ancestor.
 
 A canvas frame loads `tokens.css` and `components.css` over the Tailwind preflight of its template, without
 `base.css`. Components do not inherit the font or the text colour of the frame page: each root sets the font and
-colour of the system. An icon `svg` inside a component is 14 × 14 px, drawn by `currentColor` with a 2 px stroke, so
+colour of the system. Indicator and Divider outside another component are the exception for colour: they set only
+the font, so a standalone Indicator draws in the text colour of the frame page (`currentColor`), and Divider draws no
+text. An icon `svg` inside a component is 14 × 14 px, drawn by `currentColor` with a 2 px stroke, so
 a Lucide icon (`lucide-react`, 24 px by default) looks as in the catalog; the catalog sizes `i-9`, `i-11`, `i-12`,
 `i-16` work inside components too.
 

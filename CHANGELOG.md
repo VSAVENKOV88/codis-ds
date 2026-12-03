@@ -19,5 +19,6 @@ fix without a visible effect is a patch, and a renamed or removed token or class
 - `.cd-select` (and `--mono`, `--chip`) has the border `--cd-border-strong` at rest, as `.cd-field`.
 - Switch and the bar handle of Selection react to a real pointer (`:hover`) and keyboard focus (`:focus-visible`).
 - Components keep the system font and colour, and icons inside them their size, stroke and colour, in a canvas frame
-  without `base.css`.
+  without `base.css`. Indicator and Divider outside another component keep only the font: a standalone Indicator
+  draws in the text colour of the frame page (`currentColor`).
 - The catalog: the spark icon is drawn for the catalog; the build refuses a person colour without its `-on` token.
