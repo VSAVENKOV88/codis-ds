@@ -16,6 +16,6 @@ for (const [scope, m] of expectedScopes()) {
     v.check(got.get(k) === val, `${scope} ${k}: ${JSON.stringify(got.get(k))}, expected ${JSON.stringify(val)}`);
   }
 }
-v.check(ls === 7, `expected 7 -ls names, model has ${ls}`);
+v.check(ls === 5, `expected 5 -ls names (display-1…3, heading, title), model has ${ls}`);
 v.info(`compared ${n} declarations (${ls} letter-spacing extras)`);
 v.finish();

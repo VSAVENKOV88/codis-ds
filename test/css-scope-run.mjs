@@ -1,10 +1,10 @@
 // C3: every selector of css/components.css carries a cd- class or [data-cd-theme]; a state class .is-* appears
-// only in a compound with a cd- class; global selectors live only in css/base.css. Components CSS goes into a
+// only in or below a cd- compound (.cd-btn.is-hover, .cd-steps li.is-done); global selectors live only in css/base.css. Components CSS goes into a
 // canvas frame's document (arc 6, G-11), where a global reset would restyle the user's page.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, verdict } from './lib/util.mjs';
-import { parseRules, splitSelectors, splitTop } from './lib/css.mjs';
+import { parseRules, splitSelectors } from './lib/css.mjs';
 
 const v = verdict('css-scope');
 const compounds = (sel) => {
@@ -29,7 +29,10 @@ for (const r of parseRules(readFileSync(comp, 'utf8'))) {
   for (const s of splitSelectors(r.selector)) {
     n++;
     v.check(hasCd(s), `components.css: global selector ${s}`);
-    for (const c of compounds(s)) if (/\.is-/.test(c)) v.check(/\.cd-[\w-]/.test(c), `components.css: state class without cd- in ${s}`);
+    // A state class is scoped by a cd- component: in the same compound or below a cd- compound, never above it.
+    const cs = compounds(s);
+    const firstCd = cs.findIndex((c) => /\.cd-[\w-]/.test(c));
+    cs.forEach((c, i) => { if (/\.is-/.test(c)) v.check(firstCd >= 0 && firstCd <= i, `components.css: state class outside a cd- component in ${s}`); });
   }
 }
 if (existsSync(base)) for (const r of parseRules(readFileSync(base, 'utf8'))) {
@@ -37,5 +40,4 @@ if (existsSync(base)) for (const r of parseRules(readFileSync(base, 'utf8'))) {
   for (const s of splitSelectors(r.selector || '')) v.check(!hasCd(s), `base.css: cd- selector ${s} belongs in components.css`);
 }
 v.info(`${n} selectors of components.css checked`);
-void splitTop;
 v.finish();

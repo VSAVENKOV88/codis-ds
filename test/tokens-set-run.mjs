@@ -11,7 +11,9 @@ const model = compile(readSource(join(ROOT, 'tokens', 'tokens.json')));
 const rows = expectedRows();
 const exp = expectedScopes();
 v.check(rows.length === 196, `expected model has ${rows.length} rows, delta-M.md says 196`);
-v.check(model.tokens.length === rows.length, `tokens.json has ${model.tokens.length} tokens, expected ${rows.length}`);
+// A row is one value: a theme token has one per theme (dark $value + light mode), as in the mock table.
+const gotRows = model.tokens.reduce((a, t) => a + (t.scope === 'theme' ? 2 : 1), 0);
+v.check(gotRows === rows.length, `tokens.json has ${gotRows} token values (${model.tokens.length} tokens), expected ${rows.length}`);
 const names = (sc) => new Set([...sc.values()].flatMap((m) => [...m.keys()]));
 const expNames = names(exp), gotNames = names(model.scopes);
 v.check(expNames.size === 169, `expected model has ${expNames.size} CSS names, delta-M.md says 169`);
@@ -22,5 +24,5 @@ for (const [scope, m] of exp) {
   for (const k of got.keys()) v.check(m.has(k), `${scope}: extra ${k}`);
 }
 for (const s of model.scopes.keys()) v.check(exp.has(s), `unexpected scope ${s}`);
-v.info(`tokens ${model.tokens.length}, CSS names ${gotNames.size}, scopes ${[...model.scopes.keys()].join(' ')}`);
+v.info(`tokens ${model.tokens.length}, values ${gotRows}, CSS names ${gotNames.size}, scopes ${[...model.scopes.keys()].join(' ')}`);
 v.finish();
