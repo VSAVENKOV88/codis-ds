@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(${JSON.stringify(join(app, 'index.js'))});
 const res = {};
 for (const k of ${JSON.stringify(KEYS)}) {
-  const spec = '@codis/ds' + k.slice(1);
+  const spec = '@codis-ds/core' + k.slice(1);
   let r = null, m = null;
   try { r = require.resolve(spec); } catch (e) { r = 'ERR ' + e.code; }
   try { m = fileURLToPath(import.meta.resolve(spec)); } catch (e) { m = 'ERR ' + e.code; }

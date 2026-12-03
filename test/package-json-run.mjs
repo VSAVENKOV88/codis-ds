@@ -1,5 +1,5 @@
 // P3: package.json of a public package that the canvas installer (--ignore-scripts) and others install safely:
-// name @codis/ds (owner 2026-12-03 item 7), no install-time scripts, no dependencies or peerDependencies (React
+// name @codis-ds/core (owner 2026-12-03: «да, @codis-ds/core»), no install-time scripts, no dependencies or peerDependencies (React
 // wrappers come in ds-0b), sideEffects ["*.css"], license MIT, type module, repository codis-ds, devDependencies
 // exactly playwright 1.60.0 and typescript 5.9.3 (pinned).
 import { readFileSync } from 'node:fs';
@@ -8,8 +8,8 @@ import { ROOT, verdict } from './lib/util.mjs';
 
 const v = verdict('package-json');
 const p = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-v.check(p.name === '@codis/ds', 'name ' + p.name);
-v.check(/^\d+\.\d+\.\d+$/.test(p.version || ''), 'version ' + p.version);
+v.check(p.name === '@codis-ds/core', 'name ' + p.name);
+v.check(/^\d+\.\d+\.\d+(?:-beta\.\d+)?$/.test(p.version || ''), 'version ' + p.version);
 v.check(p.type === 'module', 'type ' + p.type);
 v.check(p.license === 'MIT', 'license ' + p.license);
 v.check(JSON.stringify(p.sideEffects) === '["*.css"]', 'sideEffects ' + JSON.stringify(p.sideEffects));

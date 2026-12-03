@@ -1,5 +1,5 @@
 // K7 (ds-0b1): the catalog of the installed package opens from the file system (a designer opens
-// node_modules/@codis/ds/catalog/index.html, UC-1 1). The archive of `npm pack` is unpacked as npm installs it; the
+// node_modules/@codis-ds/core/catalog/index.html, UC-1 1). The archive of `npm pack` is unpacked as npm installs it; the
 // page is opened through file:// in Chromium and WebKit: 25 component sections, 255 states, the package CSS applied
 // through its relative ../dist/ links, every var(--cd-*) the page and the package CSS use non-empty on :root (except
 // the component inputs INPUT_PROPS), zero console errors.

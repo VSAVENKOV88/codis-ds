@@ -4,7 +4,7 @@ Versions follow semver. Before 1.0 a visible change (a new token value or compon
 fix without a visible effect is a patch, and a renamed or removed token or class is a minor release marked
 **Breaking**.
 
-## 0.1.0 — unreleased
+## 0.1.0-beta.0 — unreleased
 
 - Design tokens in `tokens/tokens.json` (DTCG Format Module 2025.10): pine scale, lime and greens, status colours,
   eight person colours with their badge text colours, dark and light themes, type scales, spacing, control heights,

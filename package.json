@@ -1,6 +1,6 @@
 {
-  "name": "@codis/ds",
-  "version": "0.1.0",
+  "name": "@codis-ds/core",
+  "version": "0.1.0-beta.0",
   "description": "CoDis design system: design tokens (DTCG) compiled to CSS custom properties and JS, and framework-free cd-* CSS components.",
   "license": "MIT",
   "type": "module",
@@ -9,16 +9,43 @@
     "url": "git+https://github.com/VSAVENKOV88/codis-ds.git"
   },
   "homepage": "https://codis.cc",
-  "keywords": ["design-system", "design-tokens", "dtcg", "css"],
-  "sideEffects": ["*.css"],
-  "files": ["dist/", "catalog/index.html", "LICENSE", "THIRD_PARTY.md", "README.md", "CHANGELOG.md"],
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "dtcg",
+    "css"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist/",
+    "catalog/index.html",
+    "LICENSE",
+    "THIRD_PARTY.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "exports": {
-    "./tokens.css": { "default": "./dist/tokens.css" },
-    "./components.css": { "default": "./dist/components.css" },
-    "./base.css": { "default": "./dist/base.css" },
-    "./tokens.mjs": { "types": "./dist/tokens.d.mts", "default": "./dist/tokens.mjs" },
-    "./tokens.json": { "default": "./dist/tokens.json" },
-    "./package.json": { "default": "./package.json" }
+    "./tokens.css": {
+      "default": "./dist/tokens.css"
+    },
+    "./components.css": {
+      "default": "./dist/components.css"
+    },
+    "./base.css": {
+      "default": "./dist/base.css"
+    },
+    "./tokens.mjs": {
+      "types": "./dist/tokens.d.mts",
+      "default": "./dist/tokens.mjs"
+    },
+    "./tokens.json": {
+      "default": "./dist/tokens.json"
+    },
+    "./package.json": {
+      "default": "./package.json"
+    }
   },
   "scripts": {
     "build": "node build/gen.mjs",

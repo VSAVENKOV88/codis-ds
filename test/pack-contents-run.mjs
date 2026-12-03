@@ -4,7 +4,7 @@
 // prepack builds them).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildPackage, listFiles, pack, run, tmp, verdict } from './lib/util.mjs';
+import { ROOT, buildPackage, listFiles, pack, run, tmp, verdict } from './lib/util.mjs';
 
 const WANT = ['CHANGELOG.md', 'LICENSE', 'README.md', 'THIRD_PARTY.md', 'catalog/index.html', 'dist/base.css', 'dist/components.css', 'dist/tokens.css', 'dist/tokens.d.mts',
   'dist/tokens.json', 'dist/tokens.mjs', 'package.json'];
@@ -13,7 +13,7 @@ let p = null;
 try { p = pack(tmp('p1')); } catch (e) { v.fail(e.message); }
 if (p) {
   v.check(JSON.stringify(p.files) === JSON.stringify(WANT), `archive files:\n    ${p.files.join(' ')}\n  expected:\n    ${WANT.join(' ')}`);
-  v.check(p.file.endsWith('codis-ds-0.1.0.tgz'), 'archive name ' + p.file);
+  v.check(p.file.endsWith(`codis-ds-core-${JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version}.tgz`), 'archive name ' + p.file);
   const x = tmp('p1x');
   const t = run('tar', ['-xzf', p.file, '-C', x]);
   v.check(t.code === 0, 'tar failed: ' + t.out);

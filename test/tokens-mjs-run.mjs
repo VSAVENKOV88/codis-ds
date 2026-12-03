@@ -2,7 +2,7 @@
 // resolved values of the expected tokens (mock v2 + delta) — primitives, and per theme the semantic and shadow
 // tokens, resolved to literals except the composites select-ring and accent-halo, which keep their references.
 // dist/tokens.d.mts passes `tsc --noEmit` (typescript 5.9.3, the frame's tsc) for a consumer importing
-// '@codis/ds/tokens.mjs' through the package exports, with moduleResolution nodenext and bundler.
+// '@codis-ds/core/tokens.mjs' through the package exports, with moduleResolution nodenext and bundler.
 import { readFileSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, buildTo, run, tmp, verdict } from './lib/util.mjs';
@@ -48,12 +48,12 @@ process.stdout.write(JSON.stringify({ keys: Object.keys(m), added, tokens: m.tok
   const ver = run(process.execPath, [tsc, '--version']);
   v.check(/Version 5\.9\.3\b/.test(ver.out), 'typescript 5.9.3 expected in node_modules: ' + ver.out.trim());
   const proj = tmp('g5tsc');
-  const pkgDir = join(proj, 'node_modules', '@codis', 'ds');
+  const pkgDir = join(proj, 'node_modules', '@codis-ds', 'core');
   mkdirSync(pkgDir, { recursive: true });
   cpSync(join(ROOT, 'package.json'), join(pkgDir, 'package.json'));
   cpSync(out, join(pkgDir, 'dist'), { recursive: true });
   writeFileSync(join(proj, 'package.json'), '{"type":"module"}');
-  writeFileSync(join(proj, 'consumer.mts'), `import { tokens } from '@codis/ds/tokens.mjs';
+  writeFileSync(join(proj, 'consumer.mts'), `import { tokens } from '@codis-ds/core/tokens.mjs';
 const bg: string = tokens.themes.dark.bg;
 const ok: string = tokens.themes.light.ok;
 const pine: string = tokens.primitives['pine-950'];

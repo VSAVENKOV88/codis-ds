@@ -6,7 +6,7 @@ Design tokens and components of [CoDis](https://codis.cc): one JSON source of to
 ## Install
 
 ```sh
-npm install @codis/ds
+npm install @codis-ds/core
 ```
 
 The package has no dependencies and no install scripts.
@@ -14,21 +14,21 @@ The package has no dependencies and no install scripts.
 ## Use
 
 ```html
-<link rel="stylesheet" href="node_modules/@codis/ds/dist/tokens.css">
-<link rel="stylesheet" href="node_modules/@codis/ds/dist/components.css">
+<link rel="stylesheet" href="node_modules/@codis-ds/core/dist/tokens.css">
+<link rel="stylesheet" href="node_modules/@codis-ds/core/dist/components.css">
 <!-- only on CoDis pages: global reset and body; not inside a canvas frame -->
-<link rel="stylesheet" href="node_modules/@codis/ds/dist/base.css">
+<link rel="stylesheet" href="node_modules/@codis-ds/core/dist/base.css">
 
 <button class="cd-btn cd-btn--primary">Share</button>
 ```
 
 | Export | File | What |
 |---|---|---|
-| `@codis/ds/tokens.css` | `dist/tokens.css` | CSS custom properties `--cd-*` |
-| `@codis/ds/components.css` | `dist/components.css` | components, only `cd-*` classes |
-| `@codis/ds/base.css` | `dist/base.css` | reset, `body`, `.i` icon sizes, `.mono` (global selectors) |
-| `@codis/ds/tokens.mjs` | `dist/tokens.mjs` + `.d.mts` | `tokens.primitives`, `tokens.themes.dark`, `tokens.themes.light` as literal values |
-| `@codis/ds/tokens.json` | `dist/tokens.json` | the token source (DTCG) |
+| `@codis-ds/core/tokens.css` | `dist/tokens.css` | CSS custom properties `--cd-*` |
+| `@codis-ds/core/components.css` | `dist/components.css` | components, only `cd-*` classes |
+| `@codis-ds/core/base.css` | `dist/base.css` | reset, `body`, `.i` icon sizes, `.mono` (global selectors) |
+| `@codis-ds/core/tokens.mjs` | `dist/tokens.mjs` + `.d.mts` | `tokens.primitives`, `tokens.themes.dark`, `tokens.themes.light` as literal values |
+| `@codis-ds/core/tokens.json` | `dist/tokens.json` | the token source (DTCG) |
 
 The CSS files have no `@import` and no `url()`, so they work under `Content-Security-Policy: style-src 'self'`
 (linked) or `style-src 'sha256-…'` (inlined in one `<style>`).
@@ -103,7 +103,7 @@ of the catalog, not an export of the package: all but three are from Lucide (ISC
 ### In JavaScript
 
 ```js
-import { tokens } from '@codis/ds/tokens.mjs';
+import { tokens } from '@codis-ds/core/tokens.mjs';
 tokens.themes.dark.bg;   // "#101811"
 ```
 
