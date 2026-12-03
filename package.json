@@ -1,10 +1,29 @@
 {
   "name": "@codis/ds",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "CoDis design system: design tokens (DTCG) compiled to CSS custom properties and JS, and framework-free cd-* CSS components.",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VSAVENKOV88/codis-ds.git"
+  },
+  "homepage": "https://codis.cc",
+  "keywords": ["design-system", "design-tokens", "dtcg", "css"],
+  "sideEffects": ["*.css"],
+  "files": ["dist/", "LICENSE", "README.md", "CHANGELOG.md"],
+  "exports": {
+    "./tokens.css": { "default": "./dist/tokens.css" },
+    "./components.css": { "default": "./dist/components.css" },
+    "./base.css": { "default": "./dist/base.css" },
+    "./tokens.mjs": { "types": "./dist/tokens.d.mts", "default": "./dist/tokens.mjs" },
+    "./tokens.json": { "default": "./dist/tokens.json" },
+    "./package.json": { "default": "./package.json" }
+  },
   "scripts": {
-    "test": "node scripts/guards.mjs"
+    "build": "node build/gen.mjs",
+    "test": "node scripts/guards.mjs",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "playwright": "1.60.0",
