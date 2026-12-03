@@ -44,7 +44,8 @@ export function splitTop(s, sep) {
 }
 
 // Returns rules in source order: { at: [at-rule preludes], selector, body }. A block whose prelude starts with
-// '@' and contains rules is descended into; @keyframes children carry the @keyframes prelude in `at`.
+// '@' and contains rules is descended into (@keyframes children carry the @keyframes prelude in `at`); an at-rule
+// with a declaration block is a rule whose selector is its prelude.
 export function parseRules(src) {
   const text = stripComments(src);
   const rules = [];
@@ -60,7 +61,8 @@ function walk(text, from, to, at, rules) {
     if (c === '{') {
       const end = matchBrace(text, i);
       const p = prelude.trim();
-      if (p.startsWith('@')) walk(text, i + 1, end, at.concat([p]), rules);
+      // An at-rule whose block holds declarations only (@property, @font-face) is one rule; others hold rules.
+      if (p.startsWith('@') && text.slice(i + 1, end).includes('{')) walk(text, i + 1, end, at.concat([p]), rules);
       else rules.push({ at, selector: p, body: text.slice(i + 1, end).trim() });
       prelude = '';
       i = end + 1;
@@ -110,4 +112,18 @@ export function tokenScopes(src) {
     scopes.set(r.selector, m);
   }
   return { scopes, dups };
+}
+
+// Stylesheet text of parsed rules (inverse of parseRules up to whitespace and comments).
+export function serializeRules(rules) {
+  let out = '', open = [];
+  for (const r of rules) {
+    let k = 0;
+    while (k < open.length && k < r.at.length && open[k] === r.at[k]) k++;
+    while (open.length > k) { out += '}\n'; open.pop(); }
+    for (const a of r.at.slice(k)) { out += a + '{\n'; open.push(a); }
+    out += r.body == null ? r.selector + ';\n' : r.selector + '{' + r.body + '}\n';
+  }
+  while (open.length) { out += '}\n'; open.pop(); }
+  return out;
 }

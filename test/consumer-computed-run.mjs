@@ -3,7 +3,10 @@
 // cd-label--ok in a light scope (D1.3), the solid person badges 1–8 with --p/--pon (text by D1.5 through
 // --lon:var(--pon), D2.2; background of person 8 by D1.4), a person badge without --pon (falls back to white, the
 // fallback of `color: var(--lon, var(--cd-white))`), .cd-ava with --pon (coordinator decision 3), the shimmer of
-// cd-frame.is-building through --cd-shimmer-highlight (D1.1, D2.1) and the dark body from base.css (D2.3).
+// cd-frame.is-building through --cd-shimmer-highlight (D1.1, D2.1), the dark body from base.css (D2.3), the border of
+// .cd-field at rest (--cd-border-strong, D2.4), the tag of a person's selection (text --pon of that person, D2.5) and
+// a badge or avatar with only --p inside an element that set another person's --pon: --pon is registered as not
+// inherited (D2.6), so it falls back to white instead of taking the other person's text colour.
 // The strict-CSP consumer page itself is cell P7 (ds-0a2); this guard pins the values.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,7 +27,11 @@ if (v.check(b.code === 0, 'build failed: ' + b.out.slice(-1500))) {
 ${people.map((n) => `<span id="p${n}" class="cd-label cd-label--person cd-label--solid pp${n}">P${n}</span>`).join('')}
 <span id="nopon" class="cd-label cd-label--person cd-label--solid pp-nopon">P</span>
 ${people.map((n) => `<span id="a${n}" class="cd-ava pp${n}">AB</span>`).join('')}
-<div class="cd-frame is-building"><div id="img" class="cd-frame__img"></div></div></body></html>`;
+<div class="cd-frame is-building"><div id="img" class="cd-frame__img"></div></div>
+<div id="field" class="cd-field"></div>
+${people.map((n) => `<div class="cd-sel cd-sel--person pp${n}"><span id="t${n}" class="cd-sel__tag">P${n}</span></div>`).join('')}
+<div class="pp2"><span id="inh-badge" class="cd-label cd-label--person cd-label--solid pp-nopon">P</span><span id="inh-ava" class="cd-ava pp-nopon">AB</span>
+<div class="cd-sel cd-sel--person pp-nopon"><span id="inh-tag" class="cd-sel__tag">P</span></div></div></body></html>`;
   const pw = await import('playwright');
   for (const engine of ['chromium', 'webkit']) {
     const browser = await pw[engine].launch();
@@ -39,9 +46,11 @@ ${people.map((n) => `<span id="a${n}" class="cd-ava pp${n}">AB</span>`).join('')
           shimmerVar: root.getPropertyValue('--cd-shimmer-highlight').replace(/\s/g, ''),
           btn: cs('#btn').backgroundColor, ok: cs('#ok').color, nopon: cs('#nopon').color,
           shimmer: cs('#img', '::after').backgroundImage, body: cs('body').backgroundColor,
-          text: {}, bg: {}, ava: {},
+          field: cs('#field').borderTopColor,
+          inh: [cs('#inh-badge').color, cs('#inh-ava').color, cs('#inh-tag').color],
+          text: {}, bg: {}, ava: {}, tag: {},
         };
-        for (const n of ids) { o.text[n] = cs('#p' + n).color; o.bg[n] = cs('#p' + n).backgroundColor; o.ava[n] = cs('#a' + n).color; }
+        for (const n of ids) { o.text[n] = cs('#p' + n).color; o.bg[n] = cs('#p' + n).backgroundColor; o.ava[n] = cs('#a' + n).color; o.tag[n] = cs('#t' + n).color; }
         return o;
       }, people);
       const eq = (name, got, want) => v.check(got === want, `${engine} ${name}: ${got}, expected ${want}`);
@@ -51,12 +60,15 @@ ${people.map((n) => `<span id="a${n}" class="cd-ava pp${n}">AB</span>`).join('')
       for (const n of people) {
         eq(`person ${n} badge text`, g.text[n], WANT_TEXT[n]);
         eq(`person ${n} avatar text`, g.ava[n], WANT_TEXT[n]);
+        eq(`person ${n} selection tag text`, g.tag[n], WANT_TEXT[n]);
       }
       eq('person 8 badge background', g.bg[8], 'rgb(192, 38, 211)');
       eq('badge without --pon', g.nopon, WHITE);
       eq('--cd-shimmer-highlight', g.shimmerVar, 'rgba(255,255,255,.55)');
       v.check(g.shimmer.includes('rgba(255, 255, 255, 0.55)'), `${engine} shimmer ::after ${g.shimmer} has no rgba(255, 255, 255, 0.55)`);
       eq('body background (base.css)', g.body, 'rgb(16, 24, 17)');
+      eq('cd-field border at rest', g.field, 'rgb(97, 115, 99)');
+      ['badge', 'avatar', 'selection tag'].forEach((w, i) => eq(`${w} with only --p inside another person's --pon`, g.inh[i], WHITE));
       v.info(`${engine}: checked`);
     } finally { await browser.close(); }
   }

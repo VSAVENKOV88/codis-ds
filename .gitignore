@@ -1,3 +1,4 @@
 node_modules/
 dist/
 *.tgz
+catalog/index.html

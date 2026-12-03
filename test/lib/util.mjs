@@ -1,7 +1,7 @@
 // Shared helpers of the guards: repository paths, a temporary directory, child processes, verdict.
-import { mkdtempSync, rmSync, readdirSync, statSync } from 'node:fs';
+import { mkdtempSync, rmSync, readdirSync, statSync, mkdirSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +22,11 @@ export function run(cmd, args, opts = {}) {
 // Builds the package's generated files into `out` (the generator's --out) and returns the run.
 export function buildTo(out, opts = {}) {
   return run(process.execPath, [GEN, '--out', out], { cwd: ROOT, ...opts });
+}
+
+// Builds dist and the catalog into `dir` (dir/dist, dir/catalog/index.html), the layout of the installed package.
+export function buildPackage(dir, opts = {}) {
+  return run(process.execPath, [GEN, '--out', join(dir, 'dist'), '--catalog', join(dir, 'catalog')], { cwd: ROOT, ...opts });
 }
 
 export function listFiles(dir, base = dir) {
@@ -52,9 +57,19 @@ export function verdict(name) {
   };
 }
 
-// npm pack of the working tree into `dest` (prepack builds dist); returns the absolute path of the archive.
+// npm pack of a copy of the working tree (the files git would carry: tracked and not ignored) into `dest`; prepack
+// builds dist and the catalog inside the copy, so guards that pack in parallel never write the worktree's dist.
+// Returns the absolute path of the archive and its file list.
 export function pack(dest) {
-  const r = run('npm', ['pack', '--json', '--pack-destination', dest], { cwd: ROOT });
+  const ls = run('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT });
+  if (ls.code !== 0) throw new Error('git ls-files failed: ' + ls.out);
+  const copy = tmp('packsrc');
+  for (const f of new Set(ls.stdout.split('\0').filter(Boolean))) {
+    try { statSync(join(ROOT, f)); } catch { continue; } // deleted but still in the index
+    mkdirSync(dirname(join(copy, f)), { recursive: true });
+    copyFileSync(join(ROOT, f), join(copy, f));
+  }
+  const r = run('npm', ['pack', '--json', '--pack-destination', dest], { cwd: copy });
   if (r.code !== 0) throw new Error('npm pack failed: ' + r.out.slice(-2000));
   const j = JSON.parse(r.stdout.slice(r.stdout.indexOf('[')));
   return { file: join(dest, j[0].filename), files: j[0].files.map((f) => f.path).sort(), name: j[0].name, version: j[0].version };

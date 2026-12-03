@@ -26,6 +26,8 @@ let n = 0;
 for (const r of parseRules(readFileSync(comp, 'utf8'))) {
   if (r.body == null) { v.fail('at-rule statement in components.css: ' + r.selector); continue; }
   if (r.at.some((a) => /^@keyframes\s/.test(a))) continue;
+  // @property registers a custom property of the components (--pon is not inherited); it selects nothing.
+  if (r.selector.startsWith('@')) { v.check(/^@property --[\w-]+$/.test(r.selector), 'components.css: at-rule ' + r.selector); continue; }
   for (const s of splitSelectors(r.selector)) {
     n++;
     v.check(hasCd(s), `components.css: global selector ${s}`);

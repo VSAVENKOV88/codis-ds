@@ -5,15 +5,15 @@ import { join } from 'node:path';
 import { ROOT, verdict } from './lib/util.mjs';
 import { resolveIn } from './lib/resolve.mjs';
 import { contrast } from './lib/color.mjs';
+import { read } from './lib/mock-model.mjs';
 
-const PAIRS = {
-  dark: [['text', 'bg'], ['text', 'surface'], ['text-2', 'surface'], ['text-3', 'surface'], ['text-3', 'bg'], ['text', 'field'],
-    ['accent', 'surface'], ['text-on-accent', 'accent'], ['err', 'surface'], ['err', 'err-bg'], ['warn', 'warn-bg'],
-    ['ok', 'surface-raised'], ['disabled-text', 'disabled-bg', 'inactive'], ['border-strong', 'surface', 3]],
-  light: [['text', 'bg'], ['text', 'surface'], ['text-2', 'bg'], ['text-3', 'bg'], ['link', 'surface'], ['text-on-accent', 'accent'],
-    ['err', 'surface'], ['err', 'err-bg'], ['warn', 'warn-bg'], ['ok', 'surface'], ['disabled-text', 'disabled-bg', 'inactive'],
-    ['border-strong', 'surface', 3]],
-};
+// The pairs are read from the mock catalog script (fixture catalog.js.part, ctTable calls); a disabled pair is
+// "inactive" (SC 1.4.3 exception), a third element is the threshold of a non-text pair.
+const PAIRS = {};
+for (const m of read('catalog.js.part').matchAll(/ctTable\('ct-(dark|light)','\1',(\[\[.*?\]\])\);/g)) {
+  PAIRS[m[1]] = JSON.parse(m[2].replace(/'/g, '"')).map(([fg, bg, min]) => [fg, bg, /^disabled-/.test(fg) ? 'inactive' : min]);
+}
+
 
 const v = verdict('contrast');
 const { compile, readSource } = await import('../build/tokens-lib.mjs');

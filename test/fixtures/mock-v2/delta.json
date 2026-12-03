@@ -1,21 +1,114 @@
 {
-  "$comment": "Machine form of ds-0a/delta-M.md (D1 tokens, D2 css). Expected package = mock v2 (tokens.part, components.css, tokens-static.html) + this delta. Aliases are in mock form {name}.",
+  "$comment": "Machine form of ds-0a/delta-M.md (D1 tokens, D2 css, D3 catalog). Expected package = mock v2 (fixture files) + this delta. Aliases are in mock form {name}.",
   "tokens": {
     "add": [
-      { "id": "D1.1", "name": "shimmer-highlight", "scope": "root", "value": "rgba(255,255,255,.55)" },
-      { "id": "D1.5", "name": "person-1-on", "scope": "root", "value": "{white}" },
-      { "id": "D1.5", "name": "person-2-on", "scope": "root", "value": "{on-lime}" },
-      { "id": "D1.5", "name": "person-3-on", "scope": "root", "value": "{on-lime}" },
-      { "id": "D1.5", "name": "person-4-on", "scope": "root", "value": "{white}" },
-      { "id": "D1.5", "name": "person-5-on", "scope": "root", "value": "{on-lime}" },
-      { "id": "D1.5", "name": "person-6-on", "scope": "root", "value": "{on-lime}" },
-      { "id": "D1.5", "name": "person-7-on", "scope": "root", "value": "{white}" },
-      { "id": "D1.5", "name": "person-8-on", "scope": "root", "value": "{white}" }
+      {
+        "id": "D1.1",
+        "name": "shimmer-highlight",
+        "scope": "root",
+        "value": "rgba(255,255,255,.55)",
+        "group": "shimmer",
+        "description": "светлая полоса перелива .cd-frame.is-building (одна для обеих тем)"
+      },
+      {
+        "id": "D1.5",
+        "name": "person-1-on",
+        "scope": "root",
+        "value": "{white}",
+        "group": "person",
+        "description": "текст сплошного бейджа и аватара person-1 (≥ 4.5:1)"
+      },
+      {
+        "id": "D1.5",
+        "name": "person-2-on",
+        "scope": "root",
+        "value": "{on-lime}",
+        "group": "person",
+        "description": "текст сплошного бейджа и аватара person-2 (≥ 4.5:1)"
+      },
+      {
+        "id": "D1.5",
+        "name": "person-3-on",
+        "scope": "root",
+        "value": "{on-lime}",
+        "group": "person",
+        "description": "текст сплошного бейджа и аватара person-3 (≥ 4.5:1)"
+      },
+      {
+        "id": "D1.5",
+        "name": "person-4-on",
+        "scope": "root",
+        "value": "{white}",
+        "group": "person",
+        "description": "текст сплошного бейджа и аватара person-4 (≥ 4.5:1)"
+      },
+      {
+        "id": "D1.5",
+        "name": "person-5-on",
+        "scope": "root",
+        "value": "{on-lime}",
+        "group": "person",
+        "description": "текст сплошного бейджа и аватара person-5 (≥ 4.5:1)"
+      },
+      {
+        "id": "D1.5",
+        "name": "person-6-on",
+        "scope": "root",
+        "value": "{on-lime}",
+        "group": "person",
+        "description": "текст сплошного бейджа и аватара person-6 (≥ 4.5:1)"
+      },
+      {
+        "id": "D1.5",
+        "name": "person-7-on",
+        "scope": "root",
+        "value": "{white}",
+        "group": "person",
+        "description": "текст сплошного бейджа и аватара person-7 (≥ 4.5:1)"
+      },
+      {
+        "id": "D1.5",
+        "name": "person-8-on",
+        "scope": "root",
+        "value": "{white}",
+        "group": "person",
+        "description": "текст сплошного бейджа и аватара person-8 (≥ 4.5:1)"
+      }
     ],
     "change": [
-      { "id": "D1.2", "name": "border-strong", "scope": "dark", "from": "{pine-600}", "to": "{pine-450}" },
-      { "id": "D1.3", "name": "ok", "scope": "light", "from": "{green-600}", "to": "{green-700}" },
-      { "id": "D1.4", "name": "person-8", "scope": "root", "from": "#A9744A", "to": "#C026D3" }
+      {
+        "id": "D1.2",
+        "name": "border-strong",
+        "scope": "dark",
+        "from": "{pine-600}",
+        "to": "{pine-450}",
+        "description": "граница контрола (pine-450: ≥ 3:1 к полям и поверхностям, решение 2026-12-03)"
+      },
+      {
+        "id": "D1.3",
+        "name": "ok",
+        "scope": "light",
+        "from": "{green-600}",
+        "to": "{green-700}",
+        "description": "успех (green-700: 5.09:1 к surface, решение 2026-12-03)"
+      },
+      {
+        "id": "D1.4",
+        "name": "person-8",
+        "scope": "root",
+        "from": "#A9744A",
+        "to": "#C026D3",
+        "description": "было #A9744A (белый текст 3.97:1) → #C026D3, решение 2026-12-03"
+      }
+    ],
+    "newGroups": [
+      {
+        "id": "D1.1",
+        "group": "shimmer",
+        "title": "Перелив скелетона",
+        "kind": "color",
+        "after": "badge"
+      }
     ]
   },
   "css": {
@@ -50,7 +143,102 @@
         "selector": ".cd-ava",
         "from": "color:var(--cd-white)",
         "to": "color:var(--pon,var(--cd-white))"
+      },
+      {
+        "id": "D2.4 (ds-0a2 BRIEF, coordinator decision 1)",
+        "selector": ".cd-field",
+        "from": "border:1px solid var(--cd-border)",
+        "to": "border:1px solid var(--cd-border-strong)"
+      },
+      {
+        "id": "D2.5 (ds-0a2 BRIEF, coordinator decision 2)",
+        "selector": ".cd-sel--person",
+        "from": "box-shadow:0 0 0 2px var(--cd-bg),0 0 0 4px var(--p)",
+        "to": "box-shadow:0 0 0 2px var(--cd-bg),0 0 0 4px var(--p);--son:var(--pon,var(--cd-white))"
+      },
+      {
+        "id": "D2.5 tag",
+        "selector": ".cd-sel--person .cd-sel__tag",
+        "from": "color:var(--cd-white)",
+        "to": "color:var(--son)"
+      }
+    ],
+    "add": [
+      {
+        "id": "D2.6",
+        "before": ".cd-label{",
+        "rule": "@property --pon{syntax:\"*\";inherits:false}"
       }
     ]
+  },
+  "catalog": {
+    "$comment": "D3: the catalog page. markupPon adds the text colour of a person (D1.5, D2.2) next to --p on the elements that draw text on the person colour; remove lists what D3.1-D3.4 take out of the mock page; personTable is D3.5/D3.6.",
+    "markupPon": {
+      "id": "D2.2/D3.6",
+      "classes": [
+        "cd-label--solid",
+        "cd-ava",
+        "cd-sel--person"
+      ],
+      "from": "--p:var(--cd-person-{n})",
+      "to": "--p:var(--cd-person-{n});--pon:var(--cd-person-{n}-on)"
+    },
+    "remove": [
+      {
+        "id": "D3.1",
+        "selector": "#merge"
+      },
+      {
+        "id": "D3.2",
+        "selector": "#new-v2"
+      },
+      {
+        "id": "D3.3",
+        "selector": "#kpi"
+      },
+      {
+        "id": "D3.3",
+        "selector": "#comp-count"
+      },
+      {
+        "id": "D3.4",
+        "selector": ".cat-legend"
+      },
+      {
+        "id": "D3.4",
+        "selector": ".cat-mk"
+      },
+      {
+        "id": "D3.x (coordinator 2026-12-03)",
+        "selector": ".cat-from"
+      },
+      {
+        "id": "D3.x (coordinator 2026-12-03)",
+        "selector": ".cat-num",
+        "textStartsWith": "←"
+      },
+      {
+        "id": "D3.x (coordinator 2026-12-03)",
+        "selector": "#nav-m-h"
+      },
+      {
+        "id": "D3.x (coordinator 2026-12-03)",
+        "selector": "#nav-r-h"
+      },
+      {
+        "id": "D3.x (coordinator 2026-12-03)",
+        "selector": "[data-merged]",
+        "attribute": "data-merged"
+      }
+    ],
+    "personTable": {
+      "id": "D3.5/D3.6",
+      "header": [
+        "цвет человека",
+        "рамка на холсте (≥3)",
+        "ближайший другой (ΔE)",
+        "текст бейджа (≥4.5)"
+      ]
+    }
   }
 }

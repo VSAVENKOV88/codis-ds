@@ -1,0 +1,102 @@
+<div class="cat">
+<nav class="cat-nav" aria-label="Каталог">
+  <span class="cd-logo"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">ds v2</span></span>
+  <h4>0 · Сведение</h4>
+  <a href="#merge">Было → стало</a><a href="#new-v2">Новое в v2</a>
+  <h4>1 · Токены</h4>
+  <a href="#t-color">Цвета</a><a href="#t-contrast">Контраст</a><a href="#t-type">Типографика</a><a href="#t-space">Отступы и высоты</a><a href="#t-radius">Радиусы</a><a href="#t-shadow">Тени</a><a href="#t-motion">Движение</a><a href="#t-z">Слои z</a>
+  <h4 id="nav-m-h">2 · Сведённые</h4>
+  <div id="nav-merged"></div>
+  <h4 id="nav-r-h">2 · Остальные</h4>
+  <div id="nav-rest"></div>
+  <h4>3 · Сборка</h4>
+  <a href="#ex-a">Холст + панель</a><a href="#ex-b">Share</a><a href="#ex-c">Вход</a>
+</nav>
+
+<main class="cat-main">
+<header class="cat-hero">
+  <h1>CoDis DS — каталог <span style="color:var(--cd-accent)">v2</span></h1>
+  <p>Вторая версия: похожие части сведены в один компонент (принцип владельца 2026-12-03: «компоненты типа "похожие" должны схлопнуться в один компонент. важно их не плодить, а переиспользовать»). Каждый компонент — один класс <code class="mono">cd-*</code> с модификаторами; все состояния v1 сохранены как варианты (сверка — в таблице ниже и в подписях «было» у каждого варианта). Механизм М1 прежний: значения лежат один раз в JSON внутри страницы, генератор строит CSS-переменные <code class="mono">--cd-*</code>. Оболочка — тёмная; светлые блоки — страницы входа, аккаунта и ошибки. Тексты интерфейса английские, подписи каталога русские.</p>
+  <div class="cat-legend">
+    <span><span class="cat-mk cat-mk--new">новое</span> нет в v1 / описи</span>
+    <span><span class="cat-mk cat-mk--q">?</span> значение решается на экране</span>
+    <span><span class="cat-mk cat-mk--cand">кандидат</span> решение координатора, слой 2</span>
+  </div>
+  <div class="cat-kpi" id="kpi"></div>
+  <p id="tok-total" class="mono" style="font-size:11px;color:var(--cd-text-3);margin-top:12px"></p>
+</header>
+
+<!-- ============================ 0. СВЕДЕНИЕ ============================ -->
+<section class="cat-sec" id="merge">
+  <h2>0. Было → стало <small>класс v1 → компонент v2 + вариант</small></h2>
+  <p class="cat-lead">Слева — класс каталога v1 (36 кандидатов описи + PropRow), справа — компонент и модификатор v2. Двенадцать объединений — по списку координатора; строки с пометкой <span class="cat-mk cat-mk--cand">кандидат</span> — сведено сверх списка (координатор может вернуть отдельным компонентом).</p>
+  <div class="cat-box" style="margin-top:16px"><div class="cat-scroll"><table class="cat-tbl cat-map" id="maptbl"></table></div></div>
+</section>
+
+<section class="cat-sec" id="new-v2">
+  <h2>Новое в v2 <small>решения владельца 2026-12-03</small></h2>
+  <ol class="cat-q">
+    <li><b>Наведение главной кнопки — вариант A</b>: заливка <code class="mono">lime-300 #C6F78A</code> <span class="cat-mk cat-mk--new">новое</span> + ореол 3 px (<code class="mono">--cd-accent-halo</code> <span class="cat-mk cat-mk--new">новое</span>); нажатие — <code class="mono">lime-600</code> без ореола. <code class="mono">lime-500 #A5D877</code> удалён.</li>
+    <li><b>Цвет человека 5</b>: <code class="mono">#3B5BDB</code> (2.74:1 к холсту) → <code class="mono">#3B82F6</code> (4.22:1) <span class="cat-mk cat-mk--new">новое</span>; ближайший к нему цвет палитры — ΔE 52. Человек 8 — <code class="mono">#A9744A</code> (было #7A4A2A).</li>
+    <li><b>Аватары людей — квадрат r-md 6</b> во всех размерах (решение «круги» того же дня заменено); дорожка Switch — круг.</li>
+    <li><b>Все секции Inspector сворачиваются</b> — один компонент Section (см. пример A и мокап холста).</li>
+    <li><b>Пустой холст</b> — подсказка подключить ChatGPT или Claude и ссылка «Step-by-step guide →» на /connect (Notice, место empty) <span class="cat-mk cat-mk--new">новое</span>.</li>
+    <li><b>Удаление выбранного</b> — из шапки Inspector в меню «⋯» (Popover menu + Row danger) — варианты и рекомендация в мокапе холста, блок «Корзина».</li>
+  </ol>
+</section>
+
+<!-- ============================ 1. ТОКЕНЫ ============================ -->
+<section class="cat-sec" id="t-color">
+  <h2>1. Токены <small>цвета</small></h2>
+  <p class="cat-lead">Сначала сырьё (шкалы), затем семантика, которую берут компоненты. Тема меняет только семантику: <code class="mono">[data-cd-theme="dark"]</code> — оболочка, <code class="mono">[data-cd-theme="light"]</code> — светлое содержимое страниц.</p>
+  <div id="tok-colors"></div>
+</section>
+
+<section class="cat-sec" id="t-contrast">
+  <h2>Контраст <small>WCAG, считается по значениям JSON</small></h2>
+  <p class="cat-lead">Текст: AA ≥ 4.5, крупный и UI-граница ≥ 3. Рамки людей сравниваются с холстом (граница, ≥ 3); различимость — ΔE (CIE76) до ближайшего другого цвета палитры; подпись бейджа — белым по цвету человека.</p>
+  <div class="cat-two" style="margin-top:16px">
+    <div class="cat-box"><div class="cat-scroll"><table class="cat-tbl" id="ct-dark"></table></div></div>
+    <div class="cat-box" data-cd-theme="light"><div class="cat-scroll"><table class="cat-tbl" id="ct-light"></table></div></div>
+  </div>
+  <div class="cat-box" style="margin-top:16px"><div class="cat-scroll"><table class="cat-tbl" id="ct-person"></table></div></div>
+</section>
+
+<section class="cat-sec" id="t-type">
+  <h2>Типографика <small>системные стеки, файлов шрифта нет</small></h2>
+  <h3 class="cat-h3">Шкала приложения <small>sans и mono</small></h3>
+  <div id="ty-app"></div>
+  <h3 class="cat-h3">Шкала сайта <small>светлое содержимое; на ≤1100 и ≤640 — ступени L:233-304</small></h3>
+  <div class="cat-light" data-cd-theme="light" id="ty-site" style="overflow:hidden"></div>
+  <h3 class="cat-h3">Шрифты и веса</h3>
+  <div id="ty-font"></div>
+</section>
+
+<section class="cat-sec" id="t-space">
+  <h2>Отступы и высоты</h2>
+  <div class="cat-two" style="margin-top:16px"><div id="sp-space"></div><div id="sp-h"></div></div>
+</section>
+
+<section class="cat-sec" id="t-radius">
+  <h2>Радиусы <small>4/6 контролы и аватары · 8 меню · 12 окна и карточки · 999 метки и дорожка Switch</small></h2>
+  <div class="cat-rad" id="rad" style="margin-top:16px"></div>
+</section>
+
+<section class="cat-sec" id="t-shadow">
+  <h2>Тени <small>на тёмном опора на границы</small></h2>
+  <div class="cat-two" style="margin-top:16px">
+    <div class="cat-box" style="background:var(--cd-bg)"><div class="cat-sh" id="sh-dark"></div></div>
+    <div class="cat-box" data-cd-theme="light"><div class="cat-sh" id="sh-light"></div></div>
+  </div>
+</section>
+
+<section class="cat-sec" id="t-motion">
+  <h2>Движение <small>всё под prefers-reduced-motion: no-preference</small></h2>
+  <div id="mo" style="margin-top:12px"></div>
+  <p class="cat-lead" style="font-size:12px">Длительности тостов (3 с / 6 с) и «AI is drawing» (1.8 с / 3.6 с) — поведение, не токены вида; перекраска их не трогает.</p>
+</section>
+
+<section class="cat-sec" id="t-z">
+  <h2>Слои z <small>--cd-z-*, снизу вверх</small></h2>
+  <div class="cat-z" id="zl" style="margin-top:16px"></div>
+</section>

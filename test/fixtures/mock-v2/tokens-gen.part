@@ -1,0 +1,21 @@
+<script>
+(function(){
+  var T = JSON.parse(document.getElementById('cd-tokens').textContent);
+  function ref(v){ return String(v).replace(/\{([\w-]+)\}/g, 'var(--cd-$1)'); }
+  var root = [], themes = [];
+  T.groups.forEach(function(g){
+    var lines = [];
+    g.tokens.forEach(function(t){
+      lines.push('--cd-' + t[0] + ':' + ref(t[1]) + ';');
+      if (t[4]) Object.keys(t[4]).forEach(function(k){ lines.push('--cd-' + t[0] + '-' + k + ':' + t[4][k] + ';'); });
+    });
+    if (g.kind === 'theme') themes.push(g.selector + '{' + lines.join('') + '}');
+    else if (g.kind === 'shadow') themes.push(':root,[data-cd-theme]{' + lines.join('') + '}'); // ссылаются на семантику — пересчёт в каждой теме
+    else root.push(lines.join(''));
+  });
+  var css = ':root{' + root.join('') + '}' + themes.join('');
+  var st = document.createElement('style'); st.id = 'cd-tokens-css'; st.textContent = css;
+  document.head.appendChild(st);
+  window.__CD_TOKENS = T;
+})();
+</script>
