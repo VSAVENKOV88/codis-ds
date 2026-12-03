@@ -172,7 +172,7 @@
     ]
   },
   "catalog": {
-    "$comment": "D3: the catalog page. markupPon adds the text colour of a person (D1.5, D2.2) next to --p on the elements that draw text on the person colour; remove lists what D3.1-D3.4 take out of the mock page; personTable is D3.5/D3.6.",
+    "$comment": "D3: the catalog page. markupPon adds the text colour of a person (D1.5, D2.2) next to --p on the elements that draw text on the person colour; remove lists what D3.1-D3.4 take out of the mock page; scriptReplace keeps the mock people loop on the person colours (the -on tokens of D1.5 are text colours, not people); personTable is D3.5/D3.6 (checked by catalog-content, not against the mock).",
     "markupPon": {
       "id": "D2.2/D3.6",
       "classes": [
@@ -239,6 +239,13 @@
         "ближайший другой (ΔE)",
         "текст бейджа (≥4.5)"
       ]
-    }
+    },
+    "scriptReplace": [
+      {
+        "id": "D1.5/D3.6",
+        "from": "var P = T.groups.filter(function(g){return g.id==='person';})[0].tokens;",
+        "to": "var P = T.groups.filter(function(g){return g.id==='person';})[0].tokens.filter(function(t){ return !/-on$/.test(t[0]); });"
+      }
+    ]
   }
 }

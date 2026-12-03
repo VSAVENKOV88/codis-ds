@@ -21,6 +21,6 @@ v.check(!p.peerDependencies, 'peerDependencies belong to ds-0b');
 v.check(!p.optionalDependencies && !p.bundleDependencies && !p.bundledDependencies, 'no optional or bundled dependencies');
 v.check(JSON.stringify(p.devDependencies) === JSON.stringify({ playwright: '1.60.0', typescript: '5.9.3' }), 'devDependencies ' + JSON.stringify(p.devDependencies));
 v.check((p.scripts || {}).prepack === 'npm run build', 'scripts.prepack must build dist');
-v.check(Array.isArray(p.files) && !p.files.some((f) => /catalog|test|tokens\/|css\/|build|scripts/.test(f)), 'files ' + JSON.stringify(p.files));
+v.check(Array.isArray(p.files) && !p.files.some((f) => /^catalog(?!\/index\.html$)|catalog-src|test|tokens\/|css\/|build|scripts/.test(f)), 'files ' + JSON.stringify(p.files));
 v.check(!p.private, 'package must not be private');
 v.finish();

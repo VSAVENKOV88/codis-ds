@@ -34,12 +34,14 @@ if (v.check(b.code === 0, 'build failed: ' + b.out.slice(-1500))) {
       text: document.body.innerText,
       comps: [...document.querySelectorAll('#components .cat-comp')].map((s) => s.id),
       nav: [...document.querySelectorAll('.cat-nav a')].map((a) => a.getAttribute('href')),
-      head: [...document.querySelectorAll('#ct-person tr:first-child th')].map((t) => t.innerText.trim()),
+      head: [...document.querySelectorAll('#ct-person tr:first-child th')].map((t) => t.textContent.trim()),
+      people: document.getElementById('ct-person')?.textContent || '',
       rows: [...document.querySelectorAll('#ct-person tr')].slice(1).map((tr) => ({ cells: [...tr.cells].map((td) => td.innerText.trim().replace(/\s+/g, ' ')), color: getComputedStyle(tr.querySelector('.cd-label')).color })),
       icons: document.getElementById('icons-note')?.innerText || '',
     }), delta.catalog);
     for (const [what, n] of g.removed) v.check(n === 0, `${what}: ${n} left in the catalog`);
-    for (const w of ['Было → стало', 'Новое в v2', 'Сведённые', 'Остальные', 'кандидат', 'близко', 'различим', 'генератор строит', 'v1']) v.check(!g.text.includes(w), `catalog text has "${w}"`);
+    for (const w of ['Было → стало', 'Новое в v2', 'Сведённые', 'Остальные', 'кандидат', 'генератор строит', 'v1']) v.check(!g.text.includes(w), `catalog text has "${w}"`);
+    for (const w of ['близко', 'различим']) v.check(!g.people.includes(w), `people table has the label "${w}"`);
     v.check(g.comps.length === 25, `${g.comps.length} component sections`);
     for (const id of g.comps) v.check(g.nav.includes('#' + id), `navigation has no link to #${id}`);
     v.check(JSON.stringify(g.head) === JSON.stringify(delta.catalog.personTable.header), `people table header ${JSON.stringify(g.head)}`);

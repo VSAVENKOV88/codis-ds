@@ -26,7 +26,17 @@ export function mockCatalogHtml() {
     '<script type="application/json" id="cd-tokens">\n' + JSON.stringify(expectedTokenDoc()) + '\n</script>\n' + read('tokens-gen.part') +
     '<style>\n' + serializeRules(base) + serializeRules(comp) + read('catalog.css') + '</style>\n</head>\n<body>\n' +
     icons(['head', 'comp1', 'comp2', 'comp3', 'comp4', 'ex'].map((p) => read('catalog.' + p + '.html')).join('')) +
-    '\n<script>\n' + read('map.js.part') + '\n</script>\n<script>\n' + read('catalog.js.part') + '\n</script>\n</body>\n</html>\n';
+    '\n<script>\n' + read('map.js.part') + '\n</script>\n<script>\n' + catalogScript() + '\n</script>\n</body>\n</html>\n';
+}
+
+// The mock catalog script with delta.catalog.scriptReplace applied (each replacement must match once).
+function catalogScript() {
+  let s = read('catalog.js.part');
+  for (const r of delta.catalog.scriptReplace || []) {
+    if (s.split(r.from).length !== 2) throw new Error(`delta ${r.id}: script text not found once`);
+    s = s.replace(r.from, r.to);
+  }
+  return s;
 }
 
 // Runs in the page: delta.catalog applied to the mock DOM (markupPon, remove).
@@ -41,7 +51,11 @@ export function applyCatalogDelta(c) {
   for (const r of c.remove) {
     for (const el of document.querySelectorAll(r.selector)) {
       if (r.textStartsWith && !el.textContent.trim().startsWith(r.textStartsWith)) continue;
-      if (r.attribute) el.removeAttribute(r.attribute); else el.remove();
+      if (r.attribute) { el.removeAttribute(r.attribute); continue; }
+      // A removed inline mark or caption takes the white space before it, as an edit of the source would.
+      const prev = el.previousSibling;
+      if (prev && prev.nodeType === 3) prev.data = prev.data.replace(/\s+$/, '');
+      el.remove();
     }
   }
 }
@@ -54,7 +68,8 @@ export function freezeAnimations() {
 // Runs in the page. For every root (states by selector, or containers by id) the elements of its subtree in
 // document order (a state figure without its figcaption); per element: path, tag, attributes without id, own text,
 // and hashes of the computed style, ::before and ::after (all properties of the engine except custom properties
-// --*), geometry relative to the root. `detail` (["<root>|<path>"]) returns the full property lists instead.
+// --*), geometry relative to the root — except for <use>, whose box is the drawn icon (its form is not compared,
+// D3.9). `detail` (["<root>|<path>"]) returns the full property lists instead.
 export function collect(arg) {
   const roots = arg.ids ? arg.ids.map((id) => document.getElementById(id)) : [...document.querySelectorAll(arg.selector)];
   const hash = (s) => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36) + ':' + s.length; };
@@ -73,7 +88,7 @@ export function collect(arg) {
       const attrs = [...el.attributes].filter((a) => a.name !== 'id').map((a) => a.name + '="' + a.value + '"').sort().join(' ');
       const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join('');
       const b = el.getBoundingClientRect();
-      const geo = [b.left - rr.left, b.top - rr.top, b.width, b.height].map(r3).join(',');
+      const geo = el.tagName.toLowerCase() === 'use' ? 'icon' : [b.left - rr.left, b.top - rr.top, b.width, b.height].map(r3).join(',');
       const st = [props(getComputedStyle(el)), props(getComputedStyle(el, '::before')), props(getComputedStyle(el, '::after'))];
       const o = { path, tag: el.tagName.toLowerCase(), attrs, text, geo };
       if (arg.detail && arg.detail.includes(ri + '|' + path)) o.full = st;
