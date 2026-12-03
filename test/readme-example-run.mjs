@@ -4,7 +4,8 @@
 // served with "default-src 'none'; style-src 'self'; script-src 'self'" (no 'unsafe-inline'). In Chromium and WebKit:
 // zero securitypolicyviolation events (listener = init script, a control page proves it), the solid badge and the
 // avatar take the person's colour as background and its -on colour as text, the selection tag takes the -on colour
-// (D2.5). Statically: no html block of README carries an inline style="" attribute, and the installer paragraph
+// (D2.5). The example is written for one person; the guard repeats it for each of the eight (the number replaced),
+// so both kinds of text colour (white and dark -on) are met and a rule that falls back to either is caught. Statically: no html block of README carries an inline style="" attribute, and the installer paragraph
 // names dist/tokens.css, dist/components.css and dist/base.css (G6).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,11 +28,13 @@ if (v.check(css && html, 'README "### Person colours" has no ```css or ```html e
   if (v.check(n && b.code === 0, 'person number not found in the README css, or build failed: ' + b.out.slice(-1500))) {
     const { tokens } = await import(pathToFileURL(join(dir, 'dist', 'tokens.mjs')).href);
     const rgb = (h) => { h = h.replace('#', ''); return `rgb(${[0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)).join(', ')})`; };
-    const P = rgb(tokens.primitives['person-' + n]), ON = rgb(tokens.primitives[`person-${n}-on`]);
-    v.check(ON !== 'rgb(255, 255, 255)', `README example person-${n} has white text: the check cannot tell --pon from the white fallback`);
-    writeFileSync(join(dir, 'own.css'), css);
+    const people = [1, 2, 3, 4, 5, 6, 7, 8];
+    const swap = (s, k) => s.replaceAll(`person-${n}`, `person-${k}`);
+    const want = Object.fromEntries(people.map((k) => [k, { bg: rgb(tokens.primitives['person-' + k]), color: rgb(tokens.primitives[`person-${k}-on`]) }]));
+    v.check(new Set(people.map((k) => want[k].color)).size > 1, 'all -on colours are equal: the check cannot tell --pon from a fallback');
+    writeFileSync(join(dir, 'own.css'), people.map((k) => swap(css, k)).join('\n'));
     const head = '<link rel="stylesheet" href="/dist/tokens.css"><link rel="stylesheet" href="/dist/components.css"><link rel="stylesheet" href="/own.css">';
-    const page = `<!doctype html><html><head><meta charset="utf-8">${head}</head><body>${html}</body></html>`;
+    const page = `<!doctype html><html><head><meta charset="utf-8">${head}</head><body>${people.map((k) => `<div id="x${k}">${swap(html, k)}</div>`).join('')}</body></html>`;
     const control = `<!doctype html><html><head><meta charset="utf-8">${head}</head><body><span style="color:red">x</span></body></html>`;
     const srv = await serve(dir, "default-src 'none'; style-src 'self'; script-src 'self'", { '/page.html': page, '/control.html': control });
     const pw = await import('playwright');
@@ -48,16 +51,15 @@ if (v.check(css && html, 'README "### Person colours" has no ```css or ```html e
           await p.goto(srv.url + '/control.html', { waitUntil: 'load' });
           v.check((await p.evaluate(() => window.__cspv.length)) > 0, `${engine}: the listener saw no violation on the control page`);
           await p.goto(srv.url + '/page.html', { waitUntil: 'load' });
-          const g = await p.evaluate(() => {
-            const cs = (sel) => { const e = document.querySelector(sel); return e ? getComputedStyle(e) : null; };
-            const pick = (c) => c && { bg: c.backgroundColor, color: c.color };
-            return { v: window.__cspv, badge: pick(cs('.cd-label--solid')), ava: pick(cs('.cd-ava')), tag: pick(cs('.cd-sel--person .cd-sel__tag')) };
-          });
+          const g = await p.evaluate((ks) => {
+            const pick = (sel) => { const e = document.querySelector(sel); if (!e) return null; const c = getComputedStyle(e); return { bg: c.backgroundColor, color: c.color }; };
+            return { v: window.__cspv, people: Object.fromEntries(ks.map((k) => [k, { badge: pick(`#x${k} .cd-label--solid`), ava: pick(`#x${k} .cd-ava`), tag: pick(`#x${k} .cd-sel--person .cd-sel__tag`) }])) };
+          }, people);
           v.check(g.v.length === 0, `${engine}: CSP violations ${JSON.stringify(g.v)}`);
-          for (const [k, want] of [['badge', { bg: P, color: ON }], ['ava', { bg: P, color: ON }], ['tag', { bg: P, color: ON }]]) {
-            v.check(JSON.stringify(g[k]) === JSON.stringify(want), `${engine} ${k}: ${JSON.stringify(g[k])}, expected ${JSON.stringify(want)}`);
+          for (const k of people) for (const el of ['badge', 'ava', 'tag']) {
+            v.check(JSON.stringify(g.people[k][el]) === JSON.stringify(want[k]), `${engine} person-${k} ${el}: ${JSON.stringify(g.people[k][el])}, expected ${JSON.stringify(want[k])}`);
           }
-          v.info(`${engine}: person-${n} badge ${JSON.stringify(g.badge)}, ava ${JSON.stringify(g.ava)}, tag ${JSON.stringify(g.tag)}, violations ${g.v.length}`);
+          v.info(`${engine}: README example for persons 1–8, ${people.length * 3} elements checked, violations ${g.v.length}`);
           await ctx.close();
         } finally { await browser.close(); }
       }
