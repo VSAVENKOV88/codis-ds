@@ -1,0 +1,13 @@
+{
+  "name": "@codis/ds",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/guards.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0",
+    "typescript": "5.9.3"
+  }
+}

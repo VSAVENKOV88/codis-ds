@@ -1,0 +1,56 @@
+{
+  "$comment": "Machine form of ds-0a/delta-M.md (D1 tokens, D2 css). Expected package = mock v2 (tokens.part, components.css, tokens-static.html) + this delta. Aliases are in mock form {name}.",
+  "tokens": {
+    "add": [
+      { "id": "D1.1", "name": "shimmer-highlight", "scope": "root", "value": "rgba(255,255,255,.55)" },
+      { "id": "D1.5", "name": "person-1-on", "scope": "root", "value": "{white}" },
+      { "id": "D1.5", "name": "person-2-on", "scope": "root", "value": "{on-lime}" },
+      { "id": "D1.5", "name": "person-3-on", "scope": "root", "value": "{on-lime}" },
+      { "id": "D1.5", "name": "person-4-on", "scope": "root", "value": "{white}" },
+      { "id": "D1.5", "name": "person-5-on", "scope": "root", "value": "{on-lime}" },
+      { "id": "D1.5", "name": "person-6-on", "scope": "root", "value": "{on-lime}" },
+      { "id": "D1.5", "name": "person-7-on", "scope": "root", "value": "{white}" },
+      { "id": "D1.5", "name": "person-8-on", "scope": "root", "value": "{white}" }
+    ],
+    "change": [
+      { "id": "D1.2", "name": "border-strong", "scope": "dark", "from": "{pine-600}", "to": "{pine-450}" },
+      { "id": "D1.3", "name": "ok", "scope": "light", "from": "{green-600}", "to": "{green-700}" },
+      { "id": "D1.4", "name": "person-8", "scope": "root", "from": "#A9744A", "to": "#C026D3" }
+    ]
+  },
+  "css": {
+    "moveToBase": [
+      "*,*::before,*::after",
+      "html,body",
+      "body",
+      "h1,h2,h3,h4,p",
+      "button,input,select,textarea",
+      ".i",
+      ".i-12",
+      ".i-16",
+      ".i-11",
+      ".i-9",
+      ".mono"
+    ],
+    "replace": [
+      {
+        "id": "D2.1",
+        "selector": ".cd-frame.is-building .cd-frame__img::after",
+        "from": "rgba(255,255,255,.55)",
+        "to": "var(--cd-shimmer-highlight)"
+      },
+      {
+        "id": "D2.2",
+        "selector": ".cd-label--person",
+        "from": "--ld:var(--p)",
+        "to": "--ld:var(--p);--lon:var(--pon)"
+      },
+      {
+        "id": "D2.2 ava (ds-0a1 BRIEF, coordinator decision 3)",
+        "selector": ".cd-ava",
+        "from": "color:var(--cd-white)",
+        "to": "color:var(--pon,var(--cd-white))"
+      }
+    ]
+  }
+}
