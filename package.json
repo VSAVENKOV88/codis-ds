@@ -11,7 +11,7 @@
   "homepage": "https://codis.cc",
   "keywords": ["design-system", "design-tokens", "dtcg", "css"],
   "sideEffects": ["*.css"],
-  "files": ["dist/", "LICENSE", "README.md", "CHANGELOG.md"],
+  "files": ["dist/", "catalog/index.html", "LICENSE", "THIRD_PARTY.md", "README.md", "CHANGELOG.md"],
   "exports": {
     "./tokens.css": { "default": "./dist/tokens.css" },
     "./components.css": { "default": "./dist/components.css" },

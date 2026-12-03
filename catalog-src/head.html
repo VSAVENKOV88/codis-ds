@@ -1,0 +1,74 @@
+<div class="cat">
+<nav class="cat-nav" aria-label="Каталог">
+  <span class="cd-logo"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">ds {{version}}</span></span>
+  <h4>1 · Токены</h4>
+  <a href="#t-color">Цвета</a><a href="#t-contrast">Контраст</a><a href="#t-type">Типографика</a><a href="#t-space">Отступы и высоты</a><a href="#t-radius">Радиусы</a><a href="#t-shadow">Тени</a><a href="#t-motion">Движение</a><a href="#t-z">Слои z</a>
+  <h4>2 · Компоненты</h4>
+  {{gen:nav-components}}
+  <h4>3 · Сборка</h4>
+  <a href="#ex-a">Холст + панель</a><a href="#ex-b">Share</a><a href="#ex-c">Вход</a>
+</nav>
+
+<main class="cat-main">
+<header class="cat-hero">
+  <h1>CoDis DS — каталог <span style="color:var(--cd-accent)">{{version}}</span></h1>
+  <p>Пакет <code class="mono">@codis/ds</code>: токены (<code class="mono">dist/tokens.css</code>, переменные <code class="mono">--cd-*</code>) и компоненты (<code class="mono">dist/components.css</code>, классы <code class="mono">cd-*</code> с модификаторами). Значения лежат один раз в <code class="mono">tokens/tokens.json</code>; CSS и эта страница собираются из него при сборке пакета, страница работает без скриптов. Оболочка — тёмная; светлые блоки — страницы входа, аккаунта и ошибки. Тексты интерфейса английские, подписи каталога русские.</p>
+  <p id="tok-total" class="mono" style="font-size:11px;color:var(--cd-text-3);margin-top:12px">{{gen:tok-total}}</p>
+  <p id="icons-note" style="font-size:12px;color:var(--cd-text-3);margin-top:6px">{{gen:icons-note}}</p>
+</header>
+
+<!-- ============================ 1. ТОКЕНЫ ============================ -->
+<section class="cat-sec" id="t-color">
+  <h2>1. Токены <small>цвета</small></h2>
+  <p class="cat-lead">Сначала сырьё (шкалы), затем семантика, которую берут компоненты. Тема меняет только семантику: <code class="mono">[data-cd-theme="dark"]</code> — оболочка, <code class="mono">[data-cd-theme="light"]</code> — светлое содержимое страниц.</p>
+  <div id="tok-colors">{{gen:tok-colors}}</div>
+</section>
+
+<section class="cat-sec" id="t-contrast">
+  <h2>Контраст <small>WCAG, считается по значениям JSON</small></h2>
+  <p class="cat-lead">Текст: AA ≥ 4.5, крупный и UI-граница ≥ 3. Рамки людей сравниваются с холстом (граница, ≥ 3); различимость — ΔE (CIE76) до ближайшего другого цвета палитры; текст бейджа — свой у каждого человека, белый или тёмный (<code class="mono">--cd-person-N-on</code>).</p>
+  <div class="cat-two" style="margin-top:16px">
+    <div class="cat-box"><div class="cat-scroll"><table class="cat-tbl" id="ct-dark">{{gen:ct-dark}}</table></div></div>
+    <div class="cat-box" data-cd-theme="light"><div class="cat-scroll"><table class="cat-tbl" id="ct-light">{{gen:ct-light}}</table></div></div>
+  </div>
+  <div class="cat-box" style="margin-top:16px"><div class="cat-scroll"><table class="cat-tbl" id="ct-person">{{gen:ct-person}}</table></div></div>
+</section>
+
+<section class="cat-sec" id="t-type">
+  <h2>Типографика <small>системные стеки, файлов шрифта нет</small></h2>
+  <h3 class="cat-h3">Шкала приложения <small>sans и mono</small></h3>
+  <div id="ty-app">{{gen:ty-app}}</div>
+  <h3 class="cat-h3">Шкала сайта <small>светлое содержимое; на ≤1100 и ≤640 — ступени L:233-304</small></h3>
+  <div class="cat-light" data-cd-theme="light" id="ty-site" style="overflow:hidden">{{gen:ty-site}}</div>
+  <h3 class="cat-h3">Шрифты и веса</h3>
+  <div id="ty-font">{{gen:ty-font}}</div>
+</section>
+
+<section class="cat-sec" id="t-space">
+  <h2>Отступы и высоты</h2>
+  <div class="cat-two" style="margin-top:16px"><div id="sp-space">{{gen:sp-space}}</div><div id="sp-h">{{gen:sp-h}}</div></div>
+</section>
+
+<section class="cat-sec" id="t-radius">
+  <h2>Радиусы <small>4/6 контролы и аватары · 8 меню · 12 окна и карточки · 999 метки и дорожка Switch</small></h2>
+  <div class="cat-rad" id="rad" style="margin-top:16px">{{gen:rad}}</div>
+</section>
+
+<section class="cat-sec" id="t-shadow">
+  <h2>Тени <small>на тёмном опора на границы</small></h2>
+  <div class="cat-two" style="margin-top:16px">
+    <div class="cat-box" style="background:var(--cd-bg)"><div class="cat-sh" id="sh-dark">{{gen:sh-dark}}</div></div>
+    <div class="cat-box" data-cd-theme="light"><div class="cat-sh" id="sh-light">{{gen:sh-light}}</div></div>
+  </div>
+</section>
+
+<section class="cat-sec" id="t-motion">
+  <h2>Движение <small>всё под prefers-reduced-motion: no-preference</small></h2>
+  <div id="mo" style="margin-top:12px">{{gen:mo}}</div>
+  <p class="cat-lead" style="font-size:12px">Длительности тостов (3 с / 6 с) и «AI is drawing» (1.8 с / 3.6 с) — поведение, не токены вида; перекраска их не трогает.</p>
+</section>
+
+<section class="cat-sec" id="t-z">
+  <h2>Слои z <small>--cd-z-*, снизу вверх</small></h2>
+  <div class="cat-z" id="zl" style="margin-top:16px">{{gen:zl}}</div>
+</section>

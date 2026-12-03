@@ -12,3 +12,4 @@ fix without a visible effect is a patch, and a renamed or removed token or class
 - Generated `dist/tokens.css` (CSS custom properties `--cd-*`, theme by the `data-cd-theme` attribute),
   `dist/tokens.mjs` with `dist/tokens.d.mts` (resolved values), `dist/tokens.json`.
 - `components.css`: 25 framework-free `cd-*` components; `base.css`: page reset, `.i` icon sizes, `.mono`.
+- `catalog/index.html`: the catalog of tokens and component states, built with the package, no script.

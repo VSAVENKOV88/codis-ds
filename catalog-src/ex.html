@@ -1,0 +1,89 @@
+
+<!-- ============================ 3. ПРИМЕРЫ ============================ -->
+<section class="cat-sec" id="examples">
+  <h2>3. Примеры сборки <small>только из компонентов выше</small></h2>
+
+  <div class="cat-ex" id="ex-a"><div class="cap">A · шапка (Bar --app) + холст (Surface --canvas, FrameCard, Selection) + Inspector (Section, PropRow, меню «⋯»)</div>
+  <div class="exA">
+    <div class="exA__top"><div class="cd-bar cd-bar--app">
+      <span class="cd-logo"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">beta</span></span>
+      <span class="cd-div cd-div--v"></span>
+      <button class="cd-select cd-select--name"><span class="cd-select__v">Landing redesign<span>Studio</span></span>{{i:down:12}}</button>
+      <span class="cd-bar__spring"></span>
+      <span class="cd-label cd-label--lime hide-narrow">{{i:spark:9}}DS · connected</span>
+      <span class="cd-label cd-label--plain cd-label--sm cd-label--muted hide-narrow"><i class="cd-ind cd-ind--pulse"></i>Saving…</span>
+      <div class="cd-ava-group"><span class="cd-ava cd-ava--24" style="--p:var(--cd-person-1);--pon:var(--cd-person-1-on)">A<i class="cd-ava__dot"></i></span><span class="cd-ava cd-ava--24" style="--p:var(--cd-person-2);--pon:var(--cd-person-2-on)">M</span><span class="cd-ava cd-ava--24 cd-ava--more">+1</span></div>
+      <button class="cd-ava cd-ava--neutral">V</button>
+    </div></div>
+    <div class="exA__cv cd-surface cd-surface--canvas">
+      <div style="position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:var(--cd-z-bar)" class="hide-narrow"><div class="cd-bar cd-bar--float"><button class="cd-btn cd-btn--icon cd-btn--sm">{{i:undo}}</button><button class="cd-btn cd-btn--icon cd-btn--sm" disabled>{{i:redo}}</button><span class="cd-div cd-div--v"></span><div class="cd-btn-group cd-btn-group--segmented"><button class="cd-btn cd-btn--ghost" aria-pressed="true">Desktop</button><button class="cd-btn cd-btn--ghost">Laptop</button><button class="cd-btn cd-btn--ghost">Tablet</button><button class="cd-btn cd-btn--ghost">Phone</button></div><span class="cd-div cd-div--v"></span><button class="cd-btn cd-btn--icon cd-btn--sm"><span class="cd-btn__aa">Aa</span></button><button class="cd-btn cd-btn--icon cd-btn--sm">{{i:share}}</button></div></div>
+      <div style="position:absolute;left:6%;top:110px" class="cd-frame"><div class="cd-frame__label" style="width:300px"><b>Hero</b>· 1440 × 900<span class="cd-label cd-label--sm cd-label--pill cd-label--ok"><i class="cd-ind cd-ind--dot"></i>live</span></div><div class="cd-frame__box" style="width:300px;height:190px"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="g"></i></div></div><span class="cd-sel cd-sel--select"></span>
+        <span class="cd-sel cd-sel--layer" style="left:10px;top:93px;width:42px;height:14px"><span class="cd-sel__tag">Button</span></span></div></div>
+      <div style="position:absolute;left:calc(6% + 340px);top:110px" class="cd-frame hide-narrow"><div class="cd-frame__label"><b>Pricing</b>· 1440 × 1820</div><div class="cd-frame__box" style="width:170px;height:240px"><span class="cd-frame__badge"><span class="cd-label cd-label--sm cd-label--person cd-label--solid" style="--p:var(--cd-person-1);--pon:var(--cd-person-1-on)">Anna is editing</span></span><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="g"></i></div></div><span class="cd-sel cd-sel--person" style="--p:var(--cd-person-1);--pon:var(--cd-person-1-on)"></span></div></div>
+      <div style="position:absolute;left:6%;top:370px" class="cd-frame is-building"><div class="cd-frame__label"><b>Checkout</b><span class="cd-label cd-label--sm cd-label--pill cd-label--lime"><i class="cd-ind cd-ind--pulse"></i>building…</span></div><div class="cd-frame__box" style="width:110px;height:150px"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i></div></div></div></div>
+      <div style="position:absolute;right:16px;bottom:16px"><button class="cd-btn cd-btn--secondary cd-btn--xs cd-btn--mono">100%</button></div>
+      <div style="position:absolute;right:84px;bottom:12px;z-index:var(--cd-z-toast)" class="hide-narrow"><div class="cd-notice cd-notice--toast cd-notice--one cd-notice--ok" style="width:200px"><span class="cd-notice__ic">{{i:ok}}</span><div class="cd-notice__b"><div class="cd-notice__t">Built</div></div></div></div>
+    </div>
+    <aside class="exA__side">
+      <div class="cd-sec cd-sec--panel cd-sec--title"><div class="cd-sec__h">
+        <button class="cd-btn cd-btn--icon cd-btn--xs" title="Select parent">{{i:up:12}}</button>
+        <div class="cd-sec__t">Button<div class="cd-sec__sub"><span class="cd-label cd-label--sm cd-label--soft cd-label--strong">DS</span>Hero › Content › Button</div></div>
+        <button class="cd-btn cd-btn--icon cd-btn--xs" title="More actions" aria-haspopup="menu">{{i:more:12}}</button>
+      </div></div>
+      <div class="exA__ins" style="padding-top:0">
+        <details class="cd-sec" open><summary><span class="cd-sec__t">Variants</span></summary><div class="cd-sec__b">
+          <div class="cd-prop"><span class="cd-prop__k">variant</span><button class="cd-select cd-select--mono" aria-expanded="true"><span class="cd-select__v">primary</span>{{i:down:12}}</button></div>
+          <div class="cd-prop"><span class="cd-prop__k">size</span><div class="cd-btn-group cd-btn-group--segmented"><button class="cd-btn cd-btn--ghost">S</button><button class="cd-btn cd-btn--ghost" aria-pressed="true">M</button><button class="cd-btn cd-btn--ghost">L</button></div></div>
+        </div></details>
+        <details class="cd-sec" open><summary><span class="cd-sec__t">Properties</span></summary><div class="cd-sec__b">
+          <div class="cd-prop is-changed"><span class="cd-prop__k">✎ label</span><div class="cd-field is-focus"><input class="cd-field__in" value="Get started"></div></div>
+          <div class="cd-prop"><span class="cd-prop__k">disabled</span><button class="cd-switch" role="switch" aria-checked="false"></button></div>
+          <div class="cd-prop"><span class="cd-prop__k">◇ icon</span><button class="cd-select cd-select--mono"><span class="cd-select__v">ArrowRight</span>{{i:down:12}}</button></div>
+        </div></details>
+        <details class="cd-sec"><summary><span class="cd-sec__t">Layout</span></summary></details>
+        <details class="cd-sec" open><summary><span class="cd-sec__t">Color</span></summary><div class="cd-sec__b">
+          <div class="cd-prop"><span class="cd-prop__k">fill</span><div class="cd-field cd-field--color"><span class="cd-field__sw" style="--sw:var(--cd-lime-400)"></span><input class="cd-field__in" value="B8F36A"><span class="cd-field__op">100%</span></div></div>
+        </div></details>
+      </div>
+    </aside>
+  </div></div>
+
+  <div class="cat-ex" id="ex-b"><div class="cap">B · окно Share холста над полосой кадра: ссылки, отзыв, PDF выделенных</div>
+    <div class="cd-surface cd-surface--canvas" style="padding:24px;display:flex;justify-content:center;min-height:420px">
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+        <div class="cd-bar cd-bar--float"><button class="cd-btn cd-btn--icon cd-btn--sm">{{i:undo}}</button><span class="cd-div cd-div--v"></span><button class="cd-btn cd-btn--icon cd-btn--sm"><span class="cd-btn__aa">Aa</span></button><button class="cd-btn cd-btn--ghost cd-btn--icon cd-btn--sm" aria-pressed="true">{{i:share}}</button></div>
+        <div class="cd-pop cd-pop--panel" style="width:300px" role="dialog" aria-label="Share canvas"><span class="cd-pop__arrow" style="right:12px"></span>
+          <div class="cd-pop__head"><div class="cd-pop__titles"><div class="cd-pop__h">Share canvas</div><div class="cd-pop__sub">Landing redesign · 3 frames</div></div><button class="cd-btn cd-btn--icon cd-btn--xs" aria-label="Close">{{i:x:12}}</button></div>
+          <div class="cd-pop__sec">
+            <div class="cd-field cd-field--copy"><span class="cd-field__pre">{{i:link:12}}</span><input class="cd-field__in" readonly value="codis.cc/v/8fK2…"><span class="cd-field__suf"><button class="cd-btn cd-btn--primary cd-btn--xs">{{i:check:12}}Copied</button></span></div>
+            <div class="cd-pop__note">View only. Anyone with the link sees every frame on this canvas.</div>
+            <div style="margin-top:8px">
+              <div class="cd-row cd-row--28" style="padding-left:4px"><div class="cd-row__main"><div class="cd-row__t">View link · just now · until Dec 10</div></div><button class="cd-btn cd-btn--ghost cd-btn--xs">Revoke</button></div>
+              <div class="cd-row cd-row--28 is-hover" style="padding-left:4px"><div class="cd-row__main"><div class="cd-row__t">View link · 2d ago · until Dec 5</div></div><button class="cd-btn cd-btn--ghost cd-btn--xs is-hover">Revoke</button></div>
+            </div>
+          </div>
+          <div class="cd-pop__sec"><button class="cd-btn cd-btn--ghost cd-btn--wide cd-btn--start">{{i:pdf:12}}Download PDF · 2 frames</button><div class="cd-pop__note">Selected frames, in the order you selected them · one page each.</div></div>
+        </div>
+        <div class="cd-notice cd-notice--toast cd-notice--one cd-notice--ok" style="width:240px"><span class="cd-notice__ic">{{i:ok}}</span><div class="cd-notice__b"><div class="cd-notice__t">Link revoked</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-ex" id="ex-c"><div class="cap">C · страница входа: тёмная шапка + светлое содержимое (решение 5)</div>
+    <header class="cd-site cd-site--hd"><span class="cd-logo cd-logo--22"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">beta</span></span><div class="cd-site__r"><span class="cd-site__lang"><b>EN</b> · RU</span></div></header>
+    <div data-cd-theme="light" style="background:var(--cd-bg);padding:56px 16px 64px;display:flex;justify-content:center">
+      <div class="cd-surface cd-surface--card" style="width:400px;max-width:100%">
+        <div class="cd-notice cd-notice--banner" style="background:var(--cd-surface-sunken);margin-bottom:16px"><span class="cd-notice__b">You're signed out.</span></div>
+        <h1 class="cd-surface__t">Sign in to CoDis</h1>
+        <p class="cd-surface__s">CoDis is invite-only. Use the address your invite was sent to.</p>
+        <div style="margin-top:18px"><label class="cd-field__label" for="em">Email</label><div class="cd-field cd-field--lg is-invalid"><input id="em" class="cd-field__in" value="anna@studio"></div><div class="cd-field__help cd-field__help--err">Enter a valid email address.</div></div>
+        <div style="margin-top:16px"><button class="cd-btn cd-btn--primary cd-btn--lg cd-btn--wide">Email me a sign-in link</button></div>
+        <p class="cd-surface__fine">By continuing you agree to the <a>Terms</a> and <a>Privacy Policy</a>.</p>
+        <details class="cd-sec cd-sec--faq" style="margin-top:12px;border-top:1px solid var(--cd-border)"><summary>No invite yet? Request beta access</summary></details>
+      </div>
+    </div>
+    <footer class="cd-site cd-site--ft" data-cd-theme="light"><span>© 2026 CoDis</span><nav><a>Privacy</a><a>Terms</a></nav></footer>
+  </div>
+</section>
+</main>
+</div>

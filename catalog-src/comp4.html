@@ -1,0 +1,161 @@
+
+<!-- ===== остальные ===== -->
+<article class="cat-comp" id="c-frame">
+  <div class="cat-ch"><h3>FrameCard</h3><code>cd-frame</code><span class="cat-num">кадр на холсте + подпись; рамки — Selection, метки — Label, перелив — свой</span></div>
+  <div class="cat-meta"><b>части:</b> <code>__label</code> <code>__box</code> <code>__img</code> <code>__veil</code> <code>__badge</code> <code>__aid</code> &nbsp; <b>состояния:</b> .is-skel · .is-building · .is-failed · .is-placeholder · .is-lift; выделение — <code>cd-sel</code> внутри <code>__box</code><br><b>токены:</b> canvas, field, shimmer, text/text-2 (подпись mono), err-border, r-xs; содержимое кадра — данные пользователя<br><b>где:</b> S16 плитки, S17 подписи и метки, S19 кадр в фокусе, S22 заготовки, S23 «AI is drawing…»</div>
+  <div class="cat-body"><div class="cd-surface cd-surface--canvas" style="padding:52px 20px 24px;border-radius:var(--cd-r-md)"><div class="cat-states" style="gap:48px 28px">
+    <figure class="cat-st"><div class="cd-frame is-skel"><div class="cd-frame__label"><b>Untitled</b></div><div class="cd-frame__box"><div class="cd-frame__img"><span class="cd-ind cd-ind--shimmer" style="height:100%;border-radius:0"></span></div></div></div><figcaption><b>без снимка</b> — shimmer</figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame"><div class="cd-frame__label"><b>Hero</b>· 1440 × 900<span class="cd-label cd-label--sm cd-label--pill"><i class="cd-ind cd-ind--pulse"></i>Loading preview</span></div><div class="cd-frame__box"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div></div></div></div><figcaption><b>снимок, живое грузится</b></figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame is-building"><div class="cd-frame__label"><b>Pricing</b><span class="cd-label cd-label--sm cd-label--pill cd-label--lime"><i class="cd-ind cd-ind--pulse"></i>Building · AI code</span></div><div class="cd-frame__box"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="g"></i></div></div></div></div><figcaption><b>сборка</b> — перелив</figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame is-failed"><div class="cd-frame__label"><b>Checkout</b><span class="cd-label cd-label--sm cd-label--pill cd-label--err"><i class="cd-ind cd-ind--dot"></i>Failed · 502</span><button class="cd-btn cd-btn--danger cd-btn--2xs">Retry</button></div><div class="cd-frame__box"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i></div></div></div></div><figcaption><b>сбой + Retry</b></figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame"><div class="cd-frame__label"><b>Hero</b><span class="cd-label cd-label--sm cd-label--pill cd-label--warn"><i class="cd-ind cd-ind--dot"></i>not saved</span></div><div class="cd-frame__box"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div></div></div></div><figcaption><b>не сохранено</b></figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame"><div class="cd-frame__label" style="width:200px"><div class="cd-field cd-field--inline cd-field--mono" style="height:18px;font-size:10px"><input class="cd-field__in" value="Hero section"></div></div><div class="cd-frame__box"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div></div></div></div><figcaption><b>переименование подписи</b> — Field --inline</figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame"><div class="cd-frame__label"><b>Hero</b>· 5m ago<button class="cd-btn cd-btn--icon cd-btn--2xs" style="margin-left:auto" title="Share">{{i:share:11}}</button></div><div class="cd-frame__box"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div></div><span class="cd-sel cd-sel--hover"></span></div></div><figcaption><b>наведение</b> — Share в подписи</figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame is-placeholder"><div class="cd-frame__label"><b>Untitled design</b></div><div class="cd-frame__box"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div></div><div class="cd-frame__veil"><button class="cd-btn cd-btn--primary cd-btn--sm" title="Build this design (Instant, no AI)">Build</button></div><span class="cd-sel cd-sel--select"></span></div></div><figcaption><b>заготовка</b> S22 (.55) + Build, выделена</figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame"><div class="cd-frame__label"><b>Pricing</b></div><div class="cd-frame__box"><span class="cd-frame__aid"><span class="cd-label cd-label--float" style="--p:var(--cd-person-1)"><i class="cd-ind cd-ind--pulse"></i>Anna's AI is drawing…</span></span><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="g"></i></div></div><span class="cd-sel cd-sel--person" style="--p:var(--cd-person-1);--pon:var(--cd-person-1-on)"></span></div></div><figcaption><b>ИИ другого человека рисует</b> S23</figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame"><div class="cd-frame__label"><b>Hero</b></div><div class="cd-frame__box"><span class="cd-frame__aid"><span class="cd-label cd-label--float"><i class="cd-ind cd-ind--pulse cd-ind--accent"></i>Your AI is drawing…</span></span><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i></div></div><div class="cd-frame__veil" style="background:rgba(255,255,255,.35)"></div><span class="cd-sel cd-sel--select"></span></div></div><figcaption><b>свой ИИ рисует</b> — вуаль</figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame"><div class="cd-frame__label"><b>Hero</b><span class="cd-label cd-label--sm cd-label--pill cd-label--muted"><i class="cd-ind cd-ind--dot"></i>Not updated</span></div><div class="cd-frame__box"><div class="cd-frame__img"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div></div></div></div><figcaption><b>гость</b> — «Not updated»</figcaption></figure>
+    <figure class="cat-st"><div class="cd-frame"><div class="cd-frame__label"><b>Legacy</b></div><div class="cd-frame__box" style="background:var(--cd-field)"><div class="cd-frame__veil" style="flex-direction:column;color:var(--cd-text-2);font-size:11px">{{i:eyeoff}}Can't show this frame</div></div></div><figcaption><b>не показать</b></figcaption></figure>
+  </div></div></div>
+</article>
+
+<article class="cat-comp" id="c-bar">
+  <div class="cat-ch"><h3>Bar</h3><code>cd-bar</code></div>
+  <div class="cat-meta"><b>вид:</b> <code>--float</code> (полоса кадра, панель текста) · <code>--app</code> (шапка 48) &nbsp; <b>части:</b> <code>__spring</code>; внутри — Button, Select, Field, Divider, Label<br><b>токены:</b> surface-raised, border-strong, r-xl, shadow-pop, z-bar; шапка — bg, border, h-bar 48<br><b>где:</b> S1 шапка, S13 полоса кадра, S26 панель текста</div>
+  <div class="cat-body"><div class="cat-states">
+    <figure class="cat-st"><div class="cd-bar cd-bar--float">
+      <button class="cd-btn cd-btn--icon cd-btn--sm" title="Undo (Cmd+Z)">{{i:undo}}</button><button class="cd-btn cd-btn--icon cd-btn--sm" disabled>{{i:redo}}</button><span class="cd-div cd-div--v"></span>
+      <div class="cd-btn-group cd-btn-group--segmented"><button class="cd-btn cd-btn--ghost" aria-pressed="true">Desktop</button><button class="cd-btn cd-btn--ghost">Laptop</button><button class="cd-btn cd-btn--ghost">Tablet</button><button class="cd-btn cd-btn--ghost">Phone</button></div><span class="cd-div cd-div--v"></span>
+      <button class="cd-btn cd-btn--icon cd-btn--sm" title="Upload fonts"><span class="cd-btn__aa">Aa</span></button><button class="cd-select cd-select--chip"><span class="cd-select__v">Inter</span>{{i:down:12}}</button><span class="cd-div cd-div--v"></span><button class="cd-btn cd-btn--icon cd-btn--sm" title="Share">{{i:share}}</button>
+    </div><figcaption><b>полоса кадра</b>: Redo отключён</figcaption></figure>
+    <figure class="cat-st"><div class="cd-bar cd-bar--float">
+      <button class="cd-btn cd-btn--icon cd-btn--sm" disabled title="AI is editing">{{i:undo}}</button><button class="cd-btn cd-btn--icon cd-btn--sm" disabled>{{i:redo}}</button><span class="cd-div cd-div--v"></span>
+      <div class="cd-field cd-field--sm cd-field--mono" style="width:66px"><span class="cd-field__pre">W</span><input class="cd-field__in" value="1280"></div><span style="color:var(--cd-text-3)">×</span><div class="cd-field cd-field--sm cd-field--mono" style="width:66px"><span class="cd-field__pre">H</span><input class="cd-field__in" value="800"></div><span class="cd-div cd-div--v"></span>
+      <button class="cd-btn cd-btn--icon cd-btn--sm" disabled><span class="cd-btn__aa">Aa</span></button><span class="cd-label cd-label--plain cd-label--sm cd-label--muted" style="padding:0 6px"><i class="cd-ind cd-ind--spin cd-ind--xs"></i>Uploading fonts 2/3</span>
+    </div><figcaption><b>ИИ правит</b> (Undo откл.) · свой размер · загрузка шрифтов</figcaption></figure>
+    <figure class="cat-st"><div class="cd-bar cd-bar--float">
+      <div class="cd-btn-group cd-btn-group--segmented"><button class="cd-btn cd-btn--ghost" aria-pressed="true" style="font-weight:700">B</button><button class="cd-btn cd-btn--ghost" style="font-style:italic">I</button><button class="cd-btn cd-btn--ghost" style="text-decoration:underline">U</button><button class="cd-btn cd-btn--ghost" style="text-decoration:line-through">S</button></div>
+      <button class="cd-btn cd-btn--icon cd-btn--sm">{{i:link}}</button><span class="cd-div cd-div--v"></span>
+      <div class="cd-field cd-field--color cd-field--sm" style="width:112px"><span class="cd-field__sw" style="--sw:var(--cd-ink)"></span><input class="cd-field__in" value="17241A"></div>
+      <div class="cd-field cd-field--sm cd-field--mono" style="width:58px"><span class="cd-field__pre">S</span><input class="cd-field__in" value="32"></div>
+      <button class="cd-select cd-select--chip" style="width:92px"><span class="cd-select__v">Semibold</span>{{i:down:12}}</button>
+    </div><figcaption><b>панель текста</b> S26</figcaption></figure>
+    <figure class="cat-st" style="width:100%"><div class="cd-bar cd-bar--app" style="border:1px solid var(--cd-border);border-radius:var(--cd-r-md)">
+      <span class="cd-logo"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">beta</span></span><span class="cd-div cd-div--v"></span>
+      <button class="cd-select cd-select--name"><span class="cd-select__v">Design studio<span>Team</span></span>{{i:down:12}}</button><span class="cd-bar__spring"></span>
+      <span class="cd-label cd-label--lime">{{i:spark:9}}DS · connected</span><span class="cd-label cd-label--plain cd-label--sm cd-label--muted"><i class="cd-ind cd-ind--pulse"></i>Saving…</span>
+      <div class="cd-ava-group"><span class="cd-ava cd-ava--24" style="--p:var(--cd-person-1);--pon:var(--cd-person-1-on)">A<i class="cd-ava__dot"></i></span><span class="cd-ava cd-ava--24" style="--p:var(--cd-person-2);--pon:var(--cd-person-2-on)">M</span></div><button class="cd-ava cd-ava--neutral">K</button>
+    </div><figcaption><b>--app</b> шапка 48</figcaption></figure>
+  </div></div>
+</article>
+
+<article class="cat-comp" id="c-composer">
+  <div class="cat-ch"><h3>Composer</h3><code>cd-composer</code><span class="cat-num">раскладка: строка статуса + Field --area (слоты: цели/вложения сверху, кнопки снизу)</span></div>
+  <div class="cat-meta"><b>токены:</b> field, border-strong, focus, text-3, accent, r-md, text-md, text-2xs mono<br><b>где:</b> S35 чат (при выключенном ИИ продукта — скрыт)</div>
+  <div class="cat-body"><div class="cat-states">
+    <figure class="cat-st" style="width:300px"><div class="cd-composer"><div class="cd-field cd-field--area"><textarea class="cd-field__in" placeholder="Describe the change — @ to mention a frame…"></textarea><span class="cd-field__suf"><button class="cd-btn cd-btn--icon cd-btn--xs">{{i:clip}}</button><button class="cd-select cd-select--chip" style="height:22px"><span class="cd-select__v">Sonnet</span>{{i:down:12}}</button><span style="flex:1"></span><button class="cd-btn cd-btn--primary cd-btn--icon cd-btn--sm" disabled>{{i:send}}</button></span></div></div><figcaption><b>пусто</b> — Send отключена</figcaption></figure>
+    <figure class="cat-st" style="width:300px"><div class="cd-composer"><div class="cd-field cd-field--area is-focus"><span class="cd-field__pre"><span class="cd-label cd-label--sm">Hero<button class="cd-label__x">{{i:x:11}}</button></span><span class="cd-label cd-label--sm cd-label--person cd-label--strong" style="--p:var(--cd-badge-image)">IMG</span><span class="cd-label cd-label--sm cd-label--person cd-label--strong" style="--p:var(--cd-badge-font)">Aa</span></span><div class="cd-field__in" style="height:auto">Use this screenshot as a reference for <span class="cd-bub__m">@Hero</span></div><span class="cd-field__suf"><button class="cd-btn cd-btn--icon cd-btn--xs">{{i:clip}}</button><button class="cd-select cd-select--chip" style="height:22px"><span class="cd-select__v">Sonnet</span>{{i:down:12}}</button><span style="flex:1"></span><button class="cd-btn cd-btn--primary cd-btn--icon cd-btn--sm">{{i:send}}</button></span></div></div><figcaption><b>фокус</b>: цели, вложения, упоминание</figcaption></figure>
+    <figure class="cat-st" style="width:300px"><div style="position:relative;padding-top:78px"><div class="cd-pop cd-pop--menu" style="position:absolute;top:0;left:0;width:200px;min-width:0"><div class="cd-pop__empty">No frame named “q”</div><button class="cd-row cd-row--28 is-hover">{{i:frame}}Hero</button></div><div class="cd-composer"><div class="cd-field cd-field--area is-focus"><div class="cd-field__in" style="height:auto">Fix <span class="cd-bub__m">@q</span></div><span class="cd-field__suf"><span style="flex:1"></span><button class="cd-btn cd-btn--primary cd-btn--icon cd-btn--sm">{{i:send}}</button></span></div></div></div><figcaption><b>упоминание</b> — Popover menu</figcaption></figure>
+    <figure class="cat-st" style="width:300px"><div class="cd-composer"><div class="cd-composer__status">editing Hero…</div><div class="cd-field cd-field--area"><textarea class="cd-field__in" placeholder="Describe the change — @ to mention a frame…"></textarea><span class="cd-field__suf"><span style="flex:1"></span><button class="cd-btn cd-btn--secondary cd-btn--icon cd-btn--sm" title="Stop"><i class="cd-ind cd-ind--ring"></i>{{i:stop:12}}</button></span></div></div><figcaption><b>идёт правка</b> — Stop</figcaption></figure>
+    <figure class="cat-st" style="width:300px"><div class="cd-composer"><div class="cd-composer__status">Finishing…</div><div class="cd-field cd-field--area"><textarea class="cd-field__in" placeholder="Describe the change — @ to mention a frame…"></textarea><span class="cd-field__suf"><span style="flex:1"></span><button class="cd-btn cd-btn--secondary cd-btn--icon cd-btn--sm" disabled>{{i:stop:12}}</button></span></div></div><figcaption><b>Finishing…</b></figcaption></figure>
+  </div></div>
+</article>
+
+<article class="cat-comp" id="c-bub">
+  <div class="cat-ch"><h3>ChatBubble</h3><code>cd-bub</code><span class="cat-num">.ws-u/.ws-a и старые .chat-msg; карточка правки — Surface --edit</span></div>
+  <div class="cat-meta"><b>вид:</b> пользователь · <code>--ai</code> · <code>__m</code> упоминание<br><b>токены:</b> row-selected, pine-600, pine-120, accent, r-xl/r-xs (хвост), text-md<br><b>где:</b> S34 лента</div>
+  <div class="cat-body"><div class="cat-states"><figure class="cat-st" style="width:300px"><div class="cat-col" style="gap:10px"><div class="cd-bub">Make the <span class="cd-bub__m">@Hero</span> title shorter and the button lime.</div><div class="cd-bub cd-bub--ai">Shortened the title to “Ship design faster” and switched the button to the primary variant.</div></div><figcaption><b>пользователь · ИИ</b></figcaption></figure></div></div>
+</article>
+
+<article class="cat-comp" id="c-prop">
+  <div class="cat-ch"><h3>PropRow</h3><code>cd-prop</code><span class="cat-num">строка свойства Inspector</span></div>
+  <div class="cat-meta"><b>части:</b> <code>__k</code> (подпись 72 px; <code>--nest</code> ↳) · контрол (Field, Select, Switch, Button-группа) · <code>__pair</code> · <code>__help</code> &nbsp; <b>состояния:</b> .is-changed (лайм) · .is-locked (.45)<br><b>токены:</b> text-2, text-3, accent, h-row, text-xs mono</div>
+  <div class="cat-body"><div style="max-width:300px">
+    <div class="cd-prop"><span class="cd-prop__k">variant</span><button class="cd-select cd-select--mono"><span class="cd-select__v">primary</span>{{i:down:12}}</button></div>
+    <div class="cd-prop is-changed"><span class="cd-prop__k">✎ label</span><div class="cd-field"><input class="cd-field__in" value="Get started"></div></div>
+    <div class="cd-prop"><span class="cd-prop__k">◇ icon</span><button class="cd-select cd-select--mono"><span class="cd-select__v">ArrowRight</span>{{i:down:12}}</button></div>
+    <div class="cd-prop"><span class="cd-prop__k cd-prop__k--nest">Icon size</span><div class="cd-btn-group cd-btn-group--segmented"><button class="cd-btn cd-btn--ghost" aria-pressed="true">16</button><button class="cd-btn cd-btn--ghost">20</button></div></div>
+    <div class="cd-prop"><span class="cd-prop__k">Position</span><div class="cd-prop__pair"><div class="cd-field cd-field--mono is-readonly"><span class="cd-field__pre">X</span><input class="cd-field__in" readonly value="24"></div><div class="cd-field cd-field--mono is-readonly"><span class="cd-field__pre">Y</span><input class="cd-field__in" readonly value="312"></div></div></div>
+    <div class="cd-prop is-locked" title="View only"><span class="cd-prop__k">disabled</span><button class="cd-switch" role="switch" aria-checked="false"></button></div>
+  </div><p class="cat-meta" style="border:0;padding:10px 0 0">вариант · изменённое (лайм) · слот ◇ · вложенное ↳ · read-only X/Y · заперто</p></div>
+</article>
+
+<article class="cat-comp" id="c-switch">
+  <div class="cat-ch"><h3>Switch</h3><code>cd-switch</code><span class="cat-num">.toggle — дорожка круглая (r-full)</span></div>
+  <div class="cat-meta"><b>токены:</b> pine-600/pine-500, accent, accent-hover, on-lime, pine-120, disabled-bg/-text, focus, r-full<br><b>где:</b> S31 boolean и пары вариантов</div>
+  <div class="cat-body"><div class="cat-states" style="align-items:center">
+    <figure class="cat-st"><button class="cd-switch" role="switch" aria-checked="false"></button><figcaption><b>выкл</b></figcaption></figure>
+    <figure class="cat-st"><button class="cd-switch is-hover" role="switch" aria-checked="false"></button><figcaption><b>наведение</b></figcaption></figure>
+    <figure class="cat-st"><button class="cd-switch" role="switch" aria-checked="true"></button><figcaption><b>вкл</b></figcaption></figure>
+    <figure class="cat-st"><button class="cd-switch is-hover" role="switch" aria-checked="true"></button><figcaption><b>вкл+наведение</b> (lime-300)</figcaption></figure>
+    <figure class="cat-st"><button class="cd-switch is-focus" role="switch" aria-checked="true"></button><figcaption><b>фокус</b></figcaption></figure>
+    <figure class="cat-st"><button class="cd-switch" role="switch" aria-checked="false" disabled></button><figcaption><b>отключено</b></figcaption></figure>
+    <figure class="cat-st"><div class="cd-prop is-locked" style="width:180px" title="View only"><span class="cd-prop__k">disabled</span><button class="cd-switch" role="switch" aria-checked="true"></button></div><figcaption><b>заперто</b> ro/ai-locked</figcaption></figure>
+  </div></div>
+</article>
+
+<article class="cat-comp" id="c-progress">
+  <div class="cat-ch"><h3>Progress</h3><code>cd-progress</code><span class="cat-num">полоса</span></div>
+  <div class="cat-meta"><b>токены:</b> field, accent · <b>где:</b> S34 старая карточка Building</div>
+  <div class="cat-body"><div class="cat-states"><figure class="cat-st" style="width:220px"><div class="cat-col" style="gap:10px"><div class="cd-progress"><i style="width:0"></i></div><div class="cd-progress"><i style="width:40%"></i></div><div class="cd-progress"><i style="width:100%"></i></div></div><figcaption><b>0 · 40 · 100 %</b></figcaption></figure></div></div>
+</article>
+
+<article class="cat-comp" id="c-steps">
+  <div class="cat-ch"><h3>Stepper</h3><code>cd-steps</code><span class="cat-num">шаги</span></div>
+  <div class="cat-meta"><b>токены:</b> accent, text-on-accent, border-strong, warn, r-sm · <b>где:</b> S34 Building, W2, W4</div>
+  <div class="cat-body"><div class="cat-states">
+    <figure class="cat-st" style="width:220px"><ol class="cd-steps"><li class="is-done"><span class="cd-steps__n">✓</span>Read design system</li><li class="is-now"><span class="cd-steps__n">2</span>AI code</li><li><span class="cd-steps__n">3</span>Build</li><li class="is-warn"><span class="cd-steps__n">!</span>2 AI residuals</li></ol><figcaption><b>готово · сейчас · впереди · warn</b></figcaption></figure>
+    <figure class="cat-st" style="width:260px"><div class="cat-light" data-cd-theme="light"><ol class="cd-steps"><li class="is-done"><span class="cd-steps__n">1</span>Copy the MCP address</li><li class="is-now"><span class="cd-steps__n">2</span>Add it in ChatGPT</li><li><span class="cd-steps__n">3</span>Sign in to CoDis</li></ol></div><figcaption><b>на светлом</b> W2</figcaption></figure>
+  </div></div>
+</article>
+
+<article class="cat-comp" id="c-guide">
+  <div class="cat-ch"><h3>Guide</h3><code>cd-guide</code></div>
+  <div class="cat-meta"><b>вид:</b> <code>--snap</code> линия · <code>--cross</code> крестик · <code>--drop</code> линия вставки в дереве<br><b>токены:</b> snap (сейчас #f14821 литералом), accent, surface<br><b>где:</b> S20 направляющие, S25 линия вставки</div>
+  <div class="cat-body"><div class="cd-surface cd-surface--canvas" style="height:170px;border-radius:var(--cd-r-md)">
+    <div style="position:absolute;left:40px;top:30px;width:200px;height:110px;background:var(--cd-pine-10);border-radius:2px"></div>
+    <div style="position:absolute;left:300px;top:30px;width:120px;height:90px;background:var(--cd-pine-10);border-radius:2px"><span class="cd-sel"></span></div>
+    <span class="cd-guide cd-guide--snap" style="left:20px;right:20px;top:30px;height:1px"></span>
+    <span class="cd-guide cd-guide--cross" style="left:237px;top:27px"></span><span class="cd-guide cd-guide--cross" style="left:297px;top:27px"></span>
+    <div style="position:absolute;left:460px;top:40px;width:220px" class="hide-narrow"><div class="cd-row cd-row--24 cd-row--mono">Title</div><span class="cd-guide cd-guide--drop" style="top:26px"></span><div class="cd-row cd-row--24 cd-row--mono" style="margin-top:4px">Button</div></div>
+  </div></div>
+</article>
+
+<article class="cat-comp" id="c-logo">
+  <div class="cat-ch"><h3>Logo</h3><code>cd-logo</code><span class="cat-num">знак + beta</span></div>
+  <div class="cat-meta"><b>токены:</b> pine-950, pine-600, lime-400, accent / green-700, r-md/r-lg/r-xl, w-bold, pulse · <b>где:</b> S2 шапка 20, страницы 22, лендинг 34, ошибка 84</div>
+  <div class="cat-body"><div class="cat-states" style="align-items:center">
+    <figure class="cat-st"><span class="cd-logo"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">beta</span></span><figcaption><b>20</b> оболочка</figcaption></figure>
+    <figure class="cat-st"><span class="cd-logo cd-logo--22"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">beta</span></span><figcaption><b>22</b> страницы</figcaption></figure>
+    <figure class="cat-st"><span class="cd-logo cd-logo--34"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">beta</span></span><figcaption><b>34</b> лендинг</figcaption></figure>
+    <figure class="cat-st"><span class="cd-logo cd-logo--84 cd-logo--breathe"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span></span><figcaption><b>84</b> плитка ошибки, «дышит»</figcaption></figure>
+    <figure class="cat-st"><div class="cat-light" data-cd-theme="light"><span class="cd-logo cd-logo--22"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">beta</span></span></div><figcaption><b>на светлом</b></figcaption></figure>
+  </div></div>
+</article>
+
+<article class="cat-comp" id="c-site">
+  <div class="cat-ch"><h3>Site</h3><code>cd-site</code></div>
+  <div class="cat-meta"><b>вид:</b> <code>--hd</code> · <code>--ft</code> &nbsp; <b>части:</b> <code>__nav</code> <code>__r</code> <code>__lang</code><br><b>токены:</b> pine-950, pine-700, pine-150, pine-400, lime-400, white, text-sm mono, space-8 · <b>где:</b> W1, W2, W4–W13</div>
+  <div class="cat-body">
+    <div style="border-radius:var(--cd-r-md);overflow:hidden;border:1px solid var(--cd-border)">
+      <header class="cd-site cd-site--hd"><span class="cd-logo cd-logo--22"><span class="cd-logo__mark"><svg class="i"><use href="#i-mark"/></svg></span>CoDis<span class="cd-logo__beta">beta</span></span><nav class="cd-site__nav"><a>HOW IT WORKS</a><a class="is-hover">WHY CODIS</a><a>WHO IT'S FOR</a></nav><div class="cd-site__r"><span class="cd-site__lang hide-narrow"><b>EN</b> · RU</span><a class="cd-btn cd-btn--secondary">Sign in</a></div></header>
+      <footer class="cd-site cd-site--ft" data-cd-theme="light"><span>© 2026 CoDis</span><nav><a>Privacy</a><a>Terms</a><a>Connect</a></nav></footer>
+    </div>
+  </div>
+</article>
+
+<article class="cat-comp" id="c-kbd">
+  <div class="cat-ch"><h3>Kbd</h3><code>cd-kbd</code><span class="cat-num">клавиши</span></div>
+  <div class="cat-meta"><b>токены:</b> border-strong, surface, text-2, r-xs · <b>где:</b> S21 контекстное меню, меню «⋯» Inspector</div>
+  <div class="cat-body"><div class="cat-states"><figure class="cat-st"><div class="cat-rowf" style="gap:6px"><kbd class="cd-kbd">Del</kbd><kbd class="cd-kbd">⌫</kbd><kbd class="cd-kbd">⌘Z</kbd><kbd class="cd-kbd">⇧⌘Z</kbd></div><figcaption><b>клавиши</b></figcaption></figure></div></div>
+</article>
+
+<article class="cat-comp" id="c-div">
+  <div class="cat-ch"><h3>Divider</h3><code>cd-div</code><span class="cat-num">.sep, .tb-sep, .ws-avsep, .cv-tb-sep</span></div>
+  <div class="cat-meta"><b>токены:</b> border</div>
+  <div class="cat-body"><div class="cat-states">
+    <figure class="cat-st" style="width:200px"><hr class="cd-div"><figcaption><b>горизонтальный</b></figcaption></figure>
+    <figure class="cat-st"><div class="cat-rowf"><button class="cd-btn cd-btn--icon cd-btn--sm">{{i:undo}}</button><span class="cd-div cd-div--v"></span><button class="cd-btn cd-btn--icon cd-btn--sm">{{i:share}}</button></div><figcaption><b>вертикальный</b> 18</figcaption></figure>
+  </div></div>
+</article>
+</section>

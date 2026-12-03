@@ -1,0 +1,142 @@
+
+<!-- 5 Popover -->
+<article class="cat-comp" id="c-pop">
+  <div class="cat-ch"><h3>Popover</h3><code>cd-pop</code></div>
+  <div class="cat-meta"><b>вид:</b> <code>--menu</code> (список, r-lg 8, пункты — Row 28) · <code>--panel</code> (окно со шапкой, r-xl 12) · <code>--tip</code> (светлая подсказка) &nbsp; <b>стрелка:</b> <code>__arrow</code> вверх / <code>--down</code> &nbsp; <b>общие части:</b> <code>__head</code> <code>__titles</code> <code>__h</code> <code>__sub</code> <code>__sec</code> <code>__note</code> <code>__foot</code> <code>__sep</code> <code>__empty</code> <code>__search</code>; подписи групп — Section <code>--caption</code><br><b>токены:</b> surface-raised, border, border-strong, white+ink (tip), r-lg, r-xl, r-sm, shadow-pop, z-popover<br><b>где:</b> S3 меню холстов, S6 люди, S7 аватар, S11 ключ модели, S13 шрифт, S14 масштаб, S21 контекст кадра, S33 треды, S35 модель/вложения/упоминание, S37/S38 Share, Inspector «⋯»</div>
+  <div class="cat-body"><div class="cat-states">
+    <figure class="cat-st"><div class="cd-pop cd-pop--menu" role="menu" style="width:244px">
+      <div class="cd-sec cd-sec--caption"><div class="cd-sec__h">Canvases</div></div>
+      <button class="cd-row cd-row--28" role="menuitemradio" aria-checked="true"><span class="cd-ava cd-ava--18 cd-ava--neutral">A</span>Anna's canvas<span class="cd-row__end">{{i:check:row__check}}</span></button>
+      <button class="cd-row cd-row--28 is-hover" role="menuitemradio" aria-checked="false"><span class="cd-ava cd-ava--18 cd-ava--neutral">S</span>Studio<span class="cd-label cd-label--sm cd-label--soft cd-label--lime cd-label--strong">TEAM</span><span class="cd-row__end">{{i:pencil:12}}{{i:check:row__check}}</span></button>
+      <div style="padding:2px 4px"><div class="cd-field cd-field--inline cd-field--sm"><input class="cd-field__in" value="Studio team"></div></div>
+      <div class="cd-pop__sep"></div>
+      <button class="cd-row cd-row--28">{{i:plus}}New team canvas…</button>
+    </div><figcaption><b>--menu холстов</b>: выбран (галка) · наведение (карандаш) · переименование · «New team canvas…»</figcaption></figure>
+    <figure class="cat-st"><div class="cd-pop cd-pop--menu" style="width:244px"><div style="padding:6px">
+      <label class="cd-field__label">Team name</label><div class="cd-field is-invalid"><input class="cd-field__in" value="Studio"></div><div class="cd-field__help cd-field__help--err">You can be in one team during the beta.</div>
+      <div class="cd-pop__foot" style="margin-top:8px"><button class="cd-btn cd-btn--ghost cd-btn--sm">Cancel</button><button class="cd-btn cd-btn--primary cd-btn--sm" aria-busy="true"><i class="cd-ind cd-ind--spin"></i>Creating…</button></div></div>
+    </div><figcaption><b>создание команды</b> — busy и ошибка 409</figcaption></figure>
+    <figure class="cat-st"><div class="cd-pop cd-pop--menu" style="width:220px">
+      <button class="cd-row cd-row--28">{{i:open}}Open</button>
+      <button class="cd-row cd-row--28 is-kbd">{{i:plus}}Build from design</button>
+      <button class="cd-row cd-row--28" disabled>{{i:plus}}Build from design</button>
+      <div class="cd-pop__sep"></div>
+      <button class="cd-row cd-row--28 cd-row--danger">{{i:trash}}Delete frame<span class="cd-row__end"><kbd class="cd-kbd">Del</kbd></span></button>
+      <button class="cd-row cd-row--28 cd-row--danger is-hover">{{i:trash}}Delete design</button>
+    </div><figcaption><b>контекстное меню кадра</b>: фокус · отключено · опасное · опасное+наведение</figcaption></figure>
+    <figure class="cat-st"><div class="cd-pop cd-pop--menu" style="width:240px">
+      <div class="cd-sec cd-sec--caption"><div class="cd-sec__h">Anthropic</div></div>
+      <button class="cd-row cd-row--28 cd-row--two" role="menuitemradio" aria-checked="true"><span class="cd-row__main"><span class="cd-row__t">Claude Sonnet</span><span class="cd-row__m">balanced</span></span>{{i:check:row__check}}</button>
+      <button class="cd-row cd-row--28 cd-row--two" role="menuitemradio" aria-checked="false"><span class="cd-row__main"><span class="cd-row__t">Claude Haiku</span><span class="cd-row__m">least reasoning · fastest</span></span>{{i:check:row__check}}</button>
+      <div class="cd-sec cd-sec--caption"><div class="cd-sec__h">DeepSeek</div></div>
+      <button class="cd-row cd-row--28 cd-row--two" disabled><span class="cd-row__main"><span class="cd-row__t">DeepSeek</span><span class="cd-row__m">Add key</span></span></button>
+    </div><figcaption><b>меню модели</b>: группы · radio · подпись · недоступно</figcaption></figure>
+    <figure class="cat-st"><div class="cd-pop cd-pop--menu" style="width:210px">
+      <button class="cd-row cd-row--28">{{i:user}}Account</button>
+      <button class="cd-row cd-row--28">{{i:team}}Team</button>
+      <button class="cd-row cd-row--28 is-hover">{{i:conn}}Connections<span class="cd-row__end"><span class="cd-label cd-label--sm cd-label--pill cd-label--soft cd-label--count">2</span></span></button>
+      <button class="cd-row cd-row--28">{{i:gear}}Settings</button>
+      <div class="cd-pop__sep"></div>
+      <button class="cd-row cd-row--28" disabled>{{i:out}}Sign out</button>
+    </div><figcaption><b>меню аватара</b>: счётчик · Sign out в полёте</figcaption></figure>
+    <figure class="cat-st"><div class="cd-pop cd-pop--menu" style="width:220px">
+      <div class="cd-pop__search"><div class="cd-field is-focus"><span class="cd-field__pre">{{i:search:12}}</span><input class="cd-field__in" value="Inte"></div></div>
+      <div class="cd-sec cd-sec--caption"><div class="cd-sec__h">In this design</div></div>
+      <button class="cd-row cd-row--28" role="menuitemradio" aria-checked="true">Inter<span class="cd-row__end">{{i:check:row__check}}</span></button>
+      <div class="cd-sec cd-sec--caption"><div class="cd-sec__h">All Figma fonts</div></div>
+      <button class="cd-row cd-row--28">Inter Tight</button>
+    </div><figcaption><b>combobox</b>: поиск и группы (шрифт S13)</figcaption></figure>
+    <figure class="cat-st"><div class="cat-col"><div class="cd-pop cd-pop--menu" style="width:200px"><div class="cd-pop__search"><div class="cd-field"><span class="cd-field__pre">{{i:search:12}}</span><input class="cd-field__in" value="qwz"></div></div><div class="cd-pop__empty">Nothing found</div></div><div class="cd-pop cd-pop--menu" style="width:200px"><div class="cd-pop__empty"><i class="cd-ind cd-ind--spin cd-ind--xs"></i>Loading…</div></div></div><figcaption><b>пусто · загрузка</b></figcaption></figure>
+    <figure class="cat-st"><div class="cd-pop cd-pop--menu" style="width:200px"><button class="cd-row cd-row--28">Zoom to fit<span class="cd-row__end"><kbd class="cd-kbd">⇧1</kbd></span></button><button class="cd-row cd-row--28">Zoom to selection<span class="cd-row__end"><kbd class="cd-kbd">⇧2</kbd></span></button><button class="cd-row cd-row--28">Zoom in</button><button class="cd-row cd-row--28">Zoom out</button></div><figcaption><b>меню масштаба</b> (вверх)</figcaption></figure>
+    <figure class="cat-st"><div class="cd-pop cd-pop--menu" style="width:230px">
+      <div class="cd-sec cd-sec--caption"><div class="cd-sec__h">On this canvas · 3</div></div>
+      <div class="cd-row cd-row--28"><span class="cd-ava cd-ava--20" style="--p:var(--cd-person-1);--pon:var(--cd-person-1-on)">A</span><span class="cd-row__main"><span class="cd-row__t">Anna</span></span><span class="cd-row__end">Editing Mobile app</span></div>
+      <div class="cd-row cd-row--28"><span class="cd-ava cd-ava--20" style="--p:var(--cd-person-2);--pon:var(--cd-person-2-on)">M</span><span class="cd-row__main"><span class="cd-row__t">Max</span></span><span class="cd-row__end">AI drawing</span></div>
+      <div class="cd-row cd-row--28"><span class="cd-ava cd-ava--20 cd-ava--idle" style="--p:var(--cd-person-5);--pon:var(--cd-person-5-on)">J</span><span class="cd-row__main"><span class="cd-row__t">Jo</span></span><span class="cd-row__end">Idle</span></div>
+    </div><figcaption><b>список людей</b> S6 — тот же menu + Row + Avatar</figcaption></figure>
+    <figure class="cat-st"><div class="cd-pop cd-pop--menu" style="width:220px">
+      <div class="cd-sec cd-sec--caption"><div class="cd-sec__h">Button · 1.0.0.3.0</div></div>
+      <button class="cd-row cd-row--28 cd-row--danger is-hover">{{i:trash}}Delete element<span class="cd-row__end"><kbd class="cd-kbd">⌫</kbd></span></button>
+    </div><figcaption><b>меню «⋯» Inspector</b> — см. мокап холста, «Корзина»</figcaption></figure>
+  </div>
+  <h3 class="cat-h3">--panel</h3>
+  <div class="cat-states">
+    <figure class="cat-st"><div style="padding-top:8px"><div class="cd-pop cd-pop--panel" role="dialog"><span class="cd-pop__arrow"></span>
+      <div class="cd-pop__head"><div class="cd-pop__titles"><div class="cd-pop__h">Share</div><div class="cd-pop__sub">Hero · 1440 × 900</div></div><button class="cd-btn cd-btn--secondary cd-btn--2xs">Open {{i:open:11}}</button><button class="cd-btn cd-btn--icon cd-btn--xs" aria-label="Close">{{i:x:12}}</button></div>
+      <div class="cd-pop__sec"><button class="cd-btn cd-btn--ghost cd-btn--wide cd-btn--start">{{i:pdf:12}}Download PDF</button><div class="cd-pop__note">This frame · one page at frame size.</div></div>
+      <div class="cd-pop__sec"><button class="cd-btn cd-btn--ghost cd-btn--wide cd-btn--start">{{i:spark:12}}Export for AI</button><div class="cd-pop__note">A self-contained .md brief of this frame for any AI chat.</div></div>
+    </div></div><figcaption><b>Share кадра</b> S37 — стрелка вверх</figcaption></figure>
+    <figure class="cat-st"><div style="padding-top:8px"><div class="cd-pop cd-pop--panel" role="dialog"><span class="cd-pop__arrow"></span>
+      <div class="cd-pop__head"><div class="cd-pop__titles"><div class="cd-pop__h">Share</div><div class="cd-pop__sub">Hero · 1440 × 900</div></div><button class="cd-btn cd-btn--icon cd-btn--xs">{{i:x:12}}</button></div>
+      <div class="cd-pop__sec"><button class="cd-btn cd-btn--ghost cd-btn--wide cd-btn--start" disabled title="Exporting a PDF — wait for it to finish"><i class="cd-ind cd-ind--spin"></i>Download PDF</button><div class="cd-pop__note">Exporting a PDF — wait for it to finish</div></div>
+    </div></div><figcaption><b>Share: PDF в работе</b> — кнопка отключена</figcaption></figure>
+    <figure class="cat-st"><div style="padding-bottom:8px"><div class="cd-pop cd-pop--panel" role="dialog" style="width:280px"><span class="cd-pop__arrow cd-pop__arrow--down" style="left:24px;right:auto"></span>
+      <div class="cd-pop__head"><div class="cd-pop__titles"><div class="cd-pop__h">Anthropic API key</div><div class="cd-pop__sub">For Claude Sonnet</div></div></div>
+      <div class="cd-field cd-field--md cd-field--mono is-invalid"><input class="cd-field__in" value="https://console.anthropic.com/"></div><div class="cd-field__help cd-field__help--err">Paste an API key, not a link.</div>
+      <div class="cd-pop__foot" style="justify-content:space-between"><button class="cd-btn cd-btn--link">Get</button><span class="cat-rowf" style="gap:6px"><button class="cd-btn cd-btn--ghost cd-btn--sm">Cancel</button><button class="cd-btn cd-btn--primary cd-btn--sm" disabled>Save</button></span></div>
+    </div></div><figcaption><b>ключ модели</b> S11 — над якорем, ошибка, Save отключена</figcaption></figure>
+  </div>
+  <h3 class="cat-h3">--tip</h3>
+  <div class="cat-states">
+    <figure class="cat-st"><div style="padding-top:6px"><span class="cd-pop cd-pop--tip"><span class="cd-pop__arrow"></span><b>Anna Petrova</b><small>Editing Hero</small></span></div><figcaption><b>присутствие</b></figcaption></figure>
+    <figure class="cat-st"><div style="padding-top:6px"><span class="cd-pop cd-pop--tip"><span class="cd-pop__arrow"></span><b>Max</b><small>AI drawing Pricing</small></span></div><figcaption><b>ИИ рисует</b></figcaption></figure>
+    <figure class="cat-st"><div style="padding-top:6px"><span class="cd-pop cd-pop--tip"><span class="cd-pop__arrow"></span><b>Jo</b><small>Idle</small></span></div><figcaption><b>idle</b></figcaption></figure>
+    <figure class="cat-st"><div style="padding-top:6px"><span class="cd-pop cd-pop--tip"><span class="cd-pop__arrow"></span>View only</span></div><figcaption><b>одна строка</b>; остальные title — нативные</figcaption></figure>
+  </div></div>
+</article>
+
+<!-- 6 Row -->
+<article class="cat-comp" id="c-row">
+  <div class="cat-ch"><h3>Row</h3><code>cd-row</code></div>
+  <div class="cat-meta"><b>плотность:</b> <code>--24</code> (дерево) · <code>--28</code> (меню) · 32 (списки, по умолчанию) &nbsp; <b>отступ:</b> <code>--indent: N</code> × 12 px &nbsp; <b>части:</b> <code>__car</code> каретка (.is-open / .is-none) · <code>__thumb</code> миниатюра · <code>__ic</code> иконка (<code>--inst</code>) · <code>__main</code> <code>__t</code> <code>__m</code> · <code>__end</code> · <code>__check</code> · <code>__acts</code> &nbsp; <b>состояния:</b> наведение · выбор (.is-selected / aria-selected) · фокус с холста (.is-focus) · клавиатура (:focus-visible) · aria-checked · disabled · .is-pending · .is-busy · .is-hidden · <code>--danger</code> · <code>--two</code> · <code>--mono</code><br><b>токены:</b> field (hover), row-selected, accent, focus, err, err-bg, text-2, text-3, disabled-text, r-sm, dur-fast, text-xs, text-2xs mono<br><b>где:</b> Layers (кадры S29 и дерево S25), меню всех видов, S6, S9, S10, S33, S38, W9, W11</div>
+  <div class="cat-body"><div class="cat-states">
+    <figure class="cat-st" style="width:280px"><div>
+      <div class="cd-row"><span class="cd-row__thumb"></span><div class="cd-row__main"><div class="cd-row__t">Hero</div><div class="cd-row__m">1440 × 900 · live</div></div></div>
+      <div class="cd-row is-hover"><span class="cd-row__thumb"></span><div class="cd-row__main"><div class="cd-row__t">Pricing</div><div class="cd-row__m">1440 × 1820 · snapshot</div></div><span class="cd-row__acts"><button class="cd-btn cd-btn--icon cd-btn--xs" title="Delete">{{i:trash:12}}</button></span></div>
+      <div class="cd-row is-selected"><span class="cd-row__thumb"></span><div class="cd-row__main"><div class="cd-row__t">Checkout</div><div class="cd-row__m">390 × 844 · building</div></div><i class="cd-ind cd-ind--pulse cd-ind--accent"></i></div>
+      <div class="cd-row is-focus"><span class="cd-row__thumb"></span><div class="cd-row__main"><div class="cd-row__t">Untitled</div><div class="cd-row__m">1280 × 800 · not rendered</div></div></div>
+    </div><figcaption><b>кадры</b>: обычное · наведение+удаление · выбрано · фокус (из холста)</figcaption></figure>
+    <figure class="cat-st" style="width:260px"><div>
+      <div class="cd-row"><div class="cd-row__main"><div class="cd-row__t">Header copy</div><div class="cd-row__m">12 msg · 5m ago</div></div></div>
+      <div class="cd-row is-hover is-selected"><div class="cd-row__main"><div class="cd-row__t">Pricing tiers</div><div class="cd-row__m">4 msg · 1h ago</div></div><span class="cd-row__acts"><button class="cd-btn cd-btn--icon cd-btn--xs" title="Rename">{{i:pencil:12}}</button><button class="cd-btn cd-btn--icon cd-btn--xs" title="Delete">{{i:trash:12}}</button></span></div>
+      <div class="cd-row">{{i:plus}}<div class="cd-row__main"><div class="cd-row__t" style="color:var(--cd-text-2)">New thread</div></div></div>
+    </div><figcaption><b>треды S33</b>: текущий + наведение с действиями</figcaption></figure>
+    <figure class="cat-st" style="width:300px"><div>
+      <div class="cd-row"><span class="cd-ava cd-ava--22" style="--p:var(--cd-person-1);--pon:var(--cd-person-1-on)">A</span><div class="cd-row__main"><div class="cd-row__t">Anna Petrova (you)</div><div class="cd-row__m">Owner</div></div></div>
+      <div class="cd-row"><span class="cd-ava cd-ava--22" style="--p:var(--cd-person-3);--pon:var(--cd-person-3-on)">M</span><div class="cd-row__main"><div class="cd-row__t">Max</div><div class="cd-row__m">Member</div></div><button class="cd-btn cd-btn--ghost cd-btn--xs">Remove</button></div>
+      <div class="cd-row is-pending"><span class="cd-ava cd-ava--22 cd-ava--neutral">?</span><div class="cd-row__main"><div class="cd-row__t">lee@studio.io</div><div class="cd-row__m">Pending · Resend · Revoke</div></div></div>
+      <div class="cd-row"><span class="cd-ava cd-ava--22 cd-ava--neutral">?</span><div class="cd-row__main"><div class="cd-row__t">kim@studio.io</div><div class="cd-row__m" style="color:var(--cd-warn)">Email not sent</div></div></div>
+      <div class="cd-row is-busy"><span class="cd-ava cd-ava--22" style="--p:var(--cd-person-5);--pon:var(--cd-person-5-on)">J</span><div class="cd-row__main"><div class="cd-row__t">Jo</div><div class="cd-row__m" style="color:var(--cd-err)">Could not remove. Try again.</div></div><button class="cd-btn cd-btn--ghost cd-btn--xs" disabled>Remove</button></div>
+    </div><figcaption><b>участники S10</b>: ожидающий (.55) · warn · в полёте</figcaption></figure>
+    <figure class="cat-st" style="width:300px"><div>
+      <div class="cd-row"><span class="cd-ava cd-ava--outline">G</span><div class="cd-row__main"><div class="cd-row__t">ChatGPT</div><div class="cd-row__m">Read and edit frames · Last used 5m ago</div></div><button class="cd-btn cd-btn--ghost cd-btn--xs">Disconnect</button></div>
+      <div class="cd-row"><span class="cd-ava cd-ava--outline">C</span><div class="cd-row__main"><div class="cd-row__t">Claude <span class="cd-label cd-label--sm cd-label--warn">No longer allowed</span></div><div class="cd-row__m">Not used yet</div></div></div>
+      <div class="cd-row">{{i:link}}<div class="cd-row__main"><div class="cd-row__t">View link · 2d ago · until Dec 10</div></div><button class="cd-btn cd-btn--ghost cd-btn--xs">Revoke</button></div>
+    </div><figcaption><b>клиенты S9, ссылки S38</b></figcaption></figure>
+    <figure class="cat-st" style="width:300px"><div style="position:relative">
+      <div class="cd-row cd-row--24 cd-row--mono"><span class="cd-row__car is-open">{{i:right:11}}</span><span class="cd-row__ic">{{i:frame:12}}</span>Hero</div>
+      <div class="cd-row cd-row--24 cd-row--mono is-hover" style="--indent:1"><span class="cd-row__car">{{i:right:11}}</span><span class="cd-row__ic">{{i:frame:12}}</span>Header</div>
+      <div class="cd-row cd-row--24 cd-row--mono is-selected" style="--indent:1"><span class="cd-row__car is-none"></span><span class="cd-row__ic">{{i:text:12}}</span>Title</div>
+      <div class="cd-row cd-row--24 cd-row--mono" style="--indent:1"><span class="cd-row__car is-none"></span><span class="cd-row__ic cd-row__ic--inst">{{i:comp:12}}</span>Button</div>
+      <div class="cd-row cd-row--24 cd-row--mono" style="--indent:1"><span class="cd-row__car is-none"></span><span class="cd-row__ic">{{i:img:12}}</span>Illustration<span class="cd-row__end" title="No separate element in the build">·</span></div>
+      <span class="cd-guide cd-guide--drop" style="top:120px"></span>
+      <div class="cd-row cd-row--24 cd-row--mono is-hidden" style="--indent:1;margin-top:4px"><span class="cd-row__car is-none"></span><span class="cd-row__ic">{{i:frame:12}}</span>Badge (hidden in Figma)</div>
+    </div><figcaption><b>--24 --mono дерево</b>: открыт · наведение · выбран · инстанс (лайм) · «·» нет отдельного элемента · линия вставки (Guide) · скрытый в Figma</figcaption></figure>
+  </div></div>
+</article>
+
+<!-- 7 Select -->
+<article class="cat-comp" id="c-select">
+  <div class="cat-ch"><h3>Select</h3><code>cd-select</code></div>
+  <div class="cat-meta"><b>вид:</b> поле (по умолчанию) · <code>--mono</code> (вариант компонента) · <code>--chip</code> (шрифт, модель) · <code>--name</code> (имя холста в шапке) &nbsp; <b>состояния:</b> наведение · фокус · открыт (aria-expanded) · отключено · .is-loading &nbsp; <b>список:</b> Popover menu (с __search — combobox)<br><b>токены:</b> field, border, border-strong, focus, text-3, surface-raised, disabled-bg/-text, r-sm, h-row/h-chip, text-xs/text-sm, font-mono<br><b>где:</b> S3 холсты, S12, S13 шрифт, S26 вес, S31 варианты, S35 модель</div>
+  <div class="cat-body"><div class="cat-states">
+    <figure class="cat-st" style="width:170px"><button class="cd-select"><span class="cd-select__v">Regular</span>{{i:down:12}}</button><figcaption><b>обычное</b></figcaption></figure>
+    <figure class="cat-st" style="width:170px"><button class="cd-select is-hover"><span class="cd-select__v">Regular</span>{{i:down:12}}</button><figcaption><b>наведение</b></figcaption></figure>
+    <figure class="cat-st" style="width:170px"><button class="cd-select is-focus"><span class="cd-select__v">Regular</span>{{i:down:12}}</button><figcaption><b>фокус</b></figcaption></figure>
+    <figure class="cat-st" style="width:170px"><button class="cd-select" disabled><span class="cd-select__v">Regular</span>{{i:down:12}}</button><figcaption><b>отключено</b></figcaption></figure>
+    <figure class="cat-st" style="width:170px"><button class="cd-select cd-select--mono" aria-expanded="true"><span class="cd-select__v">size=Large</span>{{i:down:12}}</button><figcaption><b>--mono</b> открыт</figcaption></figure>
+    <figure class="cat-st"><button class="cd-select cd-select--chip"><span class="cd-select__v">Inter</span>{{i:down:12}}</button><figcaption><b>--chip</b> (шрифт)</figcaption></figure>
+    <figure class="cat-st" style="width:170px"><button class="cd-select is-loading"><span class="cd-select__v"><i class="cd-ind cd-ind--spin cd-ind--xs"></i>Loading…</span>{{i:down:12}}</button><figcaption><b>загрузка</b></figcaption></figure>
+    <figure class="cat-st"><div class="cat-rowf"><button class="cd-select cd-select--name"><span class="cd-select__v">Design studio<span>Team</span></span>{{i:down:12}}</button><button class="cd-select cd-select--name is-hover"><span class="cd-select__v">Design studio<span>Team</span></span>{{i:down:12}}</button><button class="cd-select cd-select--name" aria-expanded="true"><span class="cd-select__v">Design studio<span>Team</span></span>{{i:down:12}}</button></div><figcaption><b>--name</b>: обычное · наведение · меню открыто</figcaption></figure>
+  </div></div>
+</article>
