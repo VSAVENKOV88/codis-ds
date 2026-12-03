@@ -5,7 +5,10 @@
 // (.cd-bar--app, the surface the stack stands on), the colour of --cd-ava-gap = the background of .cd-bar--float.
 // - every avatar of the stack: shadow 1 = the 2px gap in the gap colour, shadow 2 = the 4px ring in the colour of
 //   that person, for all 8 people; no third shadow, opacity 1;
-// - .is-editing: the same two plus a soft halo 0 0 10px 3px of the person colour at 55 % alpha, no animation;
+// - .is-editing: the same gap and ring plus a soft halo 0 0 10px 3px of the person colour at 55 % alpha, no
+//   animation, drawn under the ring: either a third shadow of the avatar, or the shadow of its ::before at
+//   z-index -1 inside the isolated group (alpha of the shadow × opacity of ::before = 0.55; components.css has no
+//   colour function, C4); online and away avatars have no such ::before shadow;
 // - .is-away: only the gap, opacity .45 (no ring);
 // - .cd-ava--more («+N», not a person): only the gap;
 // - neighbours: 2px between the boxes (margin-right 4px, margin-left -2px), so the rings overlap, the gap parts them;
@@ -75,9 +78,10 @@ ${people.map((n) => `<span class="cd-ava cd-person-${n}" id="ref-${t}-${n}">R</s
         const kids = (id) => [...document.getElementById(id).children].map((el) => {
           const s = cs(el), r = el.getBoundingClientRect();
           const dot = el.querySelector('.cd-ava__dot');
-          return { shadow: s.boxShadow, opacity: s.opacity, anim: s.animationName, left: r.left, right: r.right, mr: s.marginRight, ml: s.marginLeft, dot: dot ? cs(dot).display : null };
+          const pb = getComputedStyle(el, '::before');
+          return { pre: { content: pb.content, shadow: pb.boxShadow, opacity: pb.opacity, z: pb.zIndex, w: parseFloat(pb.width), h: parseFloat(pb.height) }, w: r.width, h: r.height, shadow: s.boxShadow, opacity: s.opacity, anim: s.animationName, left: r.left, right: r.right, mr: s.marginRight, ml: s.marginLeft, dot: dot ? cs(dot).display : null };
         });
-        const o = {};
+        const o = { iso: {} };
         for (const t of ['dark', 'light']) {
           o[t] = {
             bar: cs(document.getElementById('bar-' + t)).backgroundColor,
@@ -85,7 +89,7 @@ ${people.map((n) => `<span class="cd-ava cd-person-${n}" id="ref-${t}-${n}">R</s
             ref: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => cs(document.getElementById(`ref-${t}-${n}`)).backgroundColor),
             plainDot: cs(document.querySelector(`#${t}-plain .cd-ava__dot`)).display,
           };
-          for (const k of ['on', 'ed', 'aw', 'mix', 'gap']) o[t][k] = kids(`${t}-${k}`);
+          for (const k of ['on', 'ed', 'aw', 'mix', 'gap']) { o[t][k] = kids(`${t}-${k}`); o.iso[t + k] = cs(document.getElementById(`${t}-${k}`)).isolation; }
         }
         return o;
       });
@@ -100,17 +104,29 @@ ${people.map((n) => `<span class="cd-ava cd-person-${n}" id="ref-${t}-${n}">R</s
           v.check(lens(sh[1], [0, 0, 0, 4]) && same(sh[1].c, parseColor(T.ref[n - 1])), L(`${what}: shadow 2 ${sh[1]?.color} ${sh[1]?.lengths}, expected the 4px ring ${T.ref[n - 1]} (person ${n})`));
           return sh;
         };
+        // The halo of an avatar: [colour, alpha] from its third shadow or from its ::before under it, or null.
+        const halo = (el, k) => {
+          const own = shadows(el.shadow)[2];
+          const pre = el.pre.content !== 'none' && el.pre.content !== 'normal' ? shadows(el.pre.shadow) : [];
+          if (own && lens(own, [0, 0, 10, 3])) return { c: own.c, a: own.c[3], n: shadows(el.shadow).length };
+          if (pre.length === 1 && lens(pre[0], [0, 0, 10, 3])) {
+            const under = el.pre.z === '-1' && g.iso[t + k] === 'isolate' && Math.abs(el.pre.w - el.w) < 0.01 && Math.abs(el.pre.h - el.h) < 0.01;
+            return under ? { c: pre[0].c, a: pre[0].c[3] * parseFloat(el.pre.opacity), n: shadows(el.shadow).length + 1 } : { bad: `::before z-index ${el.pre.z}, group isolation ${g.iso[t + k]}, box ${el.pre.w}×${el.pre.h} of ${el.w}×${el.h}` };
+          }
+          return null;
+        };
         people.forEach((n, i) => {
           const on = T.on[i], ed = T.ed[i], aw = T.aw[i];
           const s1 = ringOf(on, n, `online person ${n}`);
-          v.check(s1.length === 2, L(`online person ${n}: ${s1.length} shadows, expected 2 (no halo): ${on.shadow}`));
+          v.check(s1.length === 2 && !halo(on, 'on'), L(`online person ${n}: ${s1.length} shadows ${on.shadow}, ::before ${on.pre.shadow}, expected the gap and the ring, no halo`));
           v.check(on.opacity === '1', L(`online person ${n}: opacity ${on.opacity}, expected 1`));
           const s2 = ringOf(ed, n, `editing person ${n}`);
-          v.check(s2.length === 3, L(`editing person ${n}: ${s2.length} shadows, expected 3: ${ed.shadow}`));
-          v.check(lens(s2[2], [0, 0, 10, 3]) && same(s2[2]?.c, parseColor(T.ref[n - 1]), 0.55), L(`editing person ${n}: halo ${s2[2]?.color} ${s2[2]?.lengths}, expected 0 0 10px 3px person ${n} at 0.55`));
+          const h = halo(ed, 'ed');
+          v.check(h && !h.bad && h.n === 3 && same([...h.c.slice(0, 3), h.a], parseColor(T.ref[n - 1]), 0.55), L(`editing person ${n}: halo ${JSON.stringify(h)} (box-shadow ${ed.shadow}, ::before ${ed.pre.shadow} opacity ${ed.pre.opacity}), expected 0 0 10px 3px person ${n} at 0.55 under the ring`));
+          v.check(s2.length <= 3, L(`editing person ${n}: ${s2.length} shadows ${ed.shadow}`));
           v.check(ed.opacity === '1' && ed.anim === 'none', L(`editing person ${n}: opacity ${ed.opacity}, animation ${ed.anim}`));
           const s3 = shadows(aw.shadow);
-          v.check(s3.length === 1 && lens(s3[0], [0, 0, 0, 2]) && same(s3[0].c, gap), L(`away person ${n}: box-shadow ${aw.shadow}, expected only the 2px gap ${T.bar}`));
+          v.check(s3.length === 1 && !halo(aw, 'aw') && lens(s3[0], [0, 0, 0, 2]) && same(s3[0].c, gap), L(`away person ${n}: box-shadow ${aw.shadow}, expected only the 2px gap ${T.bar}`));
           v.check(Math.abs(parseFloat(aw.opacity) - 0.45) < 0.001, L(`away person ${n}: opacity ${aw.opacity}, expected 0.45`));
           ringOf(T.gap[i], n, `--cd-ava-gap person ${n}`, raised);
         });

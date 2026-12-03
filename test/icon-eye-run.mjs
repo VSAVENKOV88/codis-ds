@@ -27,7 +27,7 @@ const check = (text, where) => {
 };
 check(readFileSync(join(ROOT, 'catalog-src', 'sprite.svg'), 'utf8'), 'catalog-src/sprite.svg');
 const third = readFileSync(join(ROOT, 'THIRD_PARTY.md'), 'utf8');
-v.check(/Icons used:[^\n]*`eye`/.test(third), 'THIRD_PARTY.md "Icons used" does not list `eye`');
+v.check(/Icons used:\s*[^\n]*`eye`/.test(third), 'THIRD_PARTY.md "Icons used" does not list `eye`');
 const dir = tmp('eye');
 const b = buildPackage(dir);
 if (v.check(b.code === 0, 'build failed: ' + b.out.slice(-1500))) check(readFileSync(join(dir, 'catalog', 'index.html'), 'utf8'), 'catalog/index.html');

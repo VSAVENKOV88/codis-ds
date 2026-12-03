@@ -9,7 +9,7 @@
 //   classes of the catalog icon kept); icons that are not from Lucide stay as in the catalog;
 // - reference: the catalog page with components.css = mock v2 + delta without the frame contract (delta entries
 //   marked "frame"), i.e. the approved look before this cell.
-// For every element of the 253 states and of the examples that is a component element (a cd-* class) or inside one:
+// For every element of the 255 states and of the examples that is a component element (a cd-* class) or inside one:
 // font-family, font-size, line-height, font-weight, letter-spacing and color of the frames equal the catalog (color
 // not for an Indicator or Divider outside other components, see visible()); for an
 // svg also width, height, fill, stroke, stroke-width (its children are the icon's drawing, not compared). The catalog

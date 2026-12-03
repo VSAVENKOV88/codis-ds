@@ -1,6 +1,6 @@
 // K7 (ds-0b1): the catalog of the installed package opens from the file system (a designer opens
 // node_modules/@codis/ds/catalog/index.html, UC-1 1). The archive of `npm pack` is unpacked as npm installs it; the
-// page is opened through file:// in Chromium and WebKit: 25 component sections, 253 states, the package CSS applied
+// page is opened through file:// in Chromium and WebKit: 25 component sections, 255 states, the package CSS applied
 // through its relative ../dist/ links, every var(--cd-*) the page and the package CSS use non-empty on :root (except
 // the component inputs INPUT_PROPS), zero console errors.
 import { readFileSync } from 'node:fs';
@@ -39,7 +39,7 @@ if (p) {
           empty: ns.filter((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() === ''),
         }), [names, STATE_SELECTOR]);
         v.check(g.sections === 25, `${engine}: ${g.sections} component sections, expected 25`);
-        v.check(g.states === 253, `${engine}: ${g.states} states, expected 253`);
+        v.check(g.states === 255, `${engine}: ${g.states} states, expected 255`);
         v.check(g.btn === 'rgb(184, 243, 106)', `${engine}: .cd-btn--primary background ${g.btn} — package CSS not applied`);
         v.check(JSON.stringify(g.sheets) === JSON.stringify(['dist/tokens.css', 'dist/base.css', 'dist/components.css']), `${engine}: linked stylesheets ${JSON.stringify(g.sheets)}`);
         v.check(g.empty.length === 0, `${engine}: empty on :root: ${g.empty.join(', ')}`);

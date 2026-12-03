@@ -2,7 +2,7 @@
 // сравнивает кадр на preflight Tailwind, где у страницы weight, style и letter-spacing те же, что у body из base.css;
 // здесь та же страница кадра (preflight, tokens.css, components.css, без base.css, <html> без data-cd-theme) несёт
 // свой шрифт и цвет на body — курсив, 700, 21px/40px, засечки, красный, разрядка 3px — как кадр, где ИИ задал шрифт
-// страницы. Для каждого элемента компонентов (класс cd-* или внутри него) 253 состояний и раздела примеров
+// страницы. Для каждого элемента компонентов (класс cd-* или внутри него) 255 состояний и раздела примеров
 // font-family, font-size, line-height, font-weight, font-style и color равны каталогу; оба движка.
 // Indicator и Divider вне других компонентов рисуют цветом окружения (currentColor, frame-page visible()) и не несут
 // текста: их color и font-style не сравниваются. letter-spacing не сравнивается: шрифт корня задан сокращением font,

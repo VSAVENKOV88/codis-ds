@@ -66,6 +66,23 @@ Another colour goes in the same two properties, `--cd-p` (the colour) and `--cd-
 element itself. `--cd-pon` is registered as not inherited (`@property`), so an element that sets only `--cd-p` gets
 white text, never the text colour of another person set on an ancestor.
 
+### Avatar stack
+
+`cd-ava-group--stack` shows who is on a canvas. The status is a ring around each avatar, not a dot: a 2 px gap in
+the colour of the surface under the stack, then a 2 px ring in the person colour; neighbours overlap by their rings.
+`.is-editing` adds a soft halo of the same colour (no animation), `.is-away` dims the avatar to .45 and drops the
+ring, `cd-ava--more` («+N») has the gap only, and `cd-ava__dot` is not drawn inside the stack. The gap is `--cd-bg`
+(the app bar); on another surface set `--cd-ava-gap` on the stack or an ancestor, e.g.
+`--cd-ava-gap: var(--cd-surface-raised)`.
+
+```html
+<div class="cd-ava-group cd-ava-group--stack" role="group" aria-label="On this canvas">
+  <span class="cd-ava cd-ava--24 cd-person-1 is-editing" title="Anna · Editing">A</span>
+  <span class="cd-ava cd-ava--24 cd-person-2" title="Max">M</span>
+  <span class="cd-ava cd-ava--24 cd-person-5 is-away" title="Jo · Idle">J</span>
+</div>
+```
+
 ### In a canvas frame
 
 A canvas frame loads `tokens.css` and `components.css` over the Tailwind preflight of its template, without

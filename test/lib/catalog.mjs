@@ -14,9 +14,10 @@ export const EX_IDS = ['ex-a', 'ex-b', 'ex-c'];
 // Containers the mock catalog script fills (K2); ct-person is checked against D3.5/D3.6 separately.
 export const GEN_IDS = ['tok-total', 'tok-colors', 'ct-dark', 'ct-light', 'ty-app', 'ty-site', 'ty-font', 'sp-space', 'sp-h', 'rad',
   'sh-dark', 'sh-light', 'mo', 'zl', 'ava-persons'];
-// Custom properties that components read and the page sets on the element itself (README "Person colours",
-// "Themes"): inputs of the components, not tokens — never declared in tokens.css, empty on :root (K10, ds-0b1).
-export const INPUT_PROPS = ['--cd-p', '--cd-pon', '--cd-zoom'];
+// Custom properties that components read and the page sets on the element itself or an ancestor (README "Person
+// colours", "Themes", "Avatar stack"): inputs of the components, not tokens — never declared in tokens.css, empty on
+// :root (K10, ds-0b1; --cd-ava-gap ds-0c).
+export const INPUT_PROPS = ['--cd-p', '--cd-pon', '--cd-zoom', '--cd-ava-gap'];
 export const CATALOG_CSP = "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; base-uri 'none'";
 
 // Icon placeholders of the mock sources, expanded as mock-v2/build.mjs does.
@@ -45,7 +46,8 @@ function catalogScript() {
   return s;
 }
 
-// Runs in the page: delta.catalog applied to the mock DOM (markupPon, renameProps, remove).
+// Runs in the page: delta.catalog applied to the mock DOM (markupPon, renameProps, remove, insert: new states after
+// the one element their selector finds).
 export function applyCatalogDelta(c) {
   const p = c.markupPon;
   for (const el of document.querySelectorAll('[style*="--p:var(--cd-person-"]')) {
@@ -70,6 +72,11 @@ export function applyCatalogDelta(c) {
       if (prev && prev.nodeType === 3) prev.data = prev.data.replace(/\s+$/, '');
       el.remove();
     }
+  }
+  for (const x of c.insert || []) {
+    const at = document.querySelectorAll(x.after);
+    if (at.length !== 1) throw new Error(`delta ${x.id}: ${at.length} elements match ${x.after}, expected 1`);
+    at[0].insertAdjacentHTML('afterend', x.html);
   }
 }
 

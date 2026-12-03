@@ -18,6 +18,9 @@ fix without a visible effect is a patch, and a renamed or removed token or class
 - Classes `cd-person-1…8` and `cd-badge-{font,figma,image,other}` set the person (badge) colour without `style=""`.
 - `.cd-select` (and `--mono`, `--chip`) has the border `--cd-border-strong` at rest, as `.cd-field`.
 - Switch and the bar handle of Selection react to a real pointer (`:hover`) and keyboard focus (`:focus-visible`).
+- Avatar group `cd-ava-group--stack`: presence as a ring in the person colour around each avatar (gap
+  `--cd-ava-gap`, default `--cd-bg`), `.is-editing` with a soft halo, `.is-away` dimmed without the ring, no dot.
+- Catalog icon `i-eye` (Lucide `eye`).
 - Components keep the system font and colour, and icons inside them their size, stroke and colour, in a canvas frame
   without `base.css`. Indicator and Divider outside another component keep only the font: a standalone Indicator
   draws in the text colour of the frame page (`currentColor`).

@@ -199,6 +199,11 @@
         "frame": true,
         "after": "[data-cd-theme]",
         "rule": ":where([class^=\"cd-\"],[class*=\" cd-\"]) svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}:where([class^=\"cd-\"],[class*=\" cd-\"]) svg.i-12{width:12px;height:12px}:where([class^=\"cd-\"],[class*=\" cd-\"]) svg.i-16{width:16px;height:16px}:where([class^=\"cd-\"],[class*=\" cd-\"]) svg.i-11{width:11px;height:11px}:where([class^=\"cd-\"],[class*=\" cd-\"]) svg.i-9{width:9px;height:9px}"
+      },
+      {
+        "id": "ds-0c stack (owner 2026-12-03 «делаем а»)",
+        "after": ".cd-ava-group>*+*",
+        "rule": ".cd-ava-group--stack{isolation:isolate}.cd-ava-group--stack>.cd-ava{margin-right:4px;box-shadow:0 0 0 2px var(--cd-ava-gap,var(--cd-bg)),0 0 0 4px var(--cd-p,var(--cd-pine-750))}.cd-ava-group--stack>*+*{margin-left:-2px}.cd-ava-group--stack>.cd-ava:last-child{margin-right:0}.cd-ava-group--stack>.cd-ava.is-editing::before{content:\"\";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 0 10px 3px var(--cd-p,var(--cd-pine-750));opacity:.55;pointer-events:none}.cd-ava-group--stack>.cd-ava.is-away{box-shadow:0 0 0 2px var(--cd-ava-gap,var(--cd-bg));opacity:.45}.cd-ava-group--stack>.cd-ava--more{box-shadow:0 0 0 2px var(--cd-ava-gap,var(--cd-bg))}.cd-ava-group--stack .cd-ava__dot{display:none}"
       }
     ],
     "selectorReplace": [
@@ -263,7 +268,7 @@
     }
   },
   "catalog": {
-    "$comment": "D3: the catalog page. markupPon adds the text colour of a person (D1.5, D2.2) next to --p on the elements that draw text on the person colour; remove lists what D3.1-D3.4 take out of the mock page; scriptReplace keeps the mock people loop on the person colours (the -on tokens of D1.5 are text colours, not people); personTable is D3.5/D3.6 (checked by catalog-content, not against the mock).",
+    "$comment": "D3: the catalog page. markupPon adds the text colour of a person (D1.5, D2.2) next to --p on the elements that draw text on the person colour; remove lists what D3.1-D3.4 take out of the mock page; scriptReplace keeps the mock people loop on the person colours (the -on tokens of D1.5 are text colours, not people); personTable is D3.5/D3.6 (checked by catalog-content, not against the mock). insert adds new states after the element its selector finds once (ds-0c: the presence stack, dark and light).",
     "markupPon": {
       "id": "D2.2/D3.6",
       "classes": [
@@ -345,6 +350,13 @@
         "--pon": "--cd-pon",
         "--cz": "--cd-zoom"
       }
-    }
+    },
+    "insert": [
+      {
+        "id": "ds-0c stack (owner 2026-12-03 «делаем а»)",
+        "after": "#c-ava .cat-st:has(> .cd-ava-group:not(.cd-ava-group--stack))",
+        "html": "<figure class=\"cat-st\"><div class=\"cd-ava-group cd-ava-group--stack\" role=\"group\" aria-label=\"On this canvas\"><span class=\"cd-ava cd-ava--24 cd-person-1 is-editing\" title=\"Anna · Editing Mobile app\">A</span><span class=\"cd-ava cd-ava--24 cd-person-2\" title=\"Max · AI drawing Pricing card\">M</span><span class=\"cd-ava cd-ava--24 cd-person-5 is-away\" title=\"Jo · Idle\">J</span></div><figcaption><b>стопка <code>--stack</code></b> (присутствие, вариант A): редактирует — кольцо и ореол · на холсте — кольцо цветом человека · отошёл — .45 без кольца; зазор цветом фона</figcaption></figure><figure class=\"cat-st\"><div class=\"cat-light\" data-cd-theme=\"light\"><div class=\"cd-ava-group cd-ava-group--stack\" role=\"group\" aria-label=\"On this canvas\"><span class=\"cd-ava cd-ava--24 cd-person-1 is-editing\" title=\"Anna · Editing Mobile app\">A</span><span class=\"cd-ava cd-ava--24 cd-person-2\" title=\"Max · AI drawing Pricing card\">M</span><span class=\"cd-ava cd-ava--24 cd-person-5 is-away\" title=\"Jo · Idle\">J</span></div></div><figcaption><b>стопка на светлом</b>: зазор — <code>--cd-bg</code> светлой темы</figcaption></figure>"
+      }
+    ]
   }
 }

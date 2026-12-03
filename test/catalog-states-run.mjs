@@ -1,4 +1,4 @@
-// C2: the built catalog has the 25 component sections of mock v2 (same ids, same order) and 253 states; per section
+// C2: the built catalog has the 25 component sections of mock v2 (same ids, same order) and 255 states; per section
 // the multiset of states (tags and classes of every element of the demo subtree) equals the mock + delta (Chromium).
 import { buildPackage, tmp, verdict } from './lib/util.mjs';
 import { mockCatalogHtml, applyCatalogDelta, serve, delta } from './lib/catalog.mjs';
@@ -27,7 +27,7 @@ if (v.check(b.code === 0, 'build failed: ' + b.out.slice(-1500))) {
     v.check(want.length === 25, `mock has ${want.length} sections`);
     v.check(JSON.stringify(got.map((s) => s.id)) === JSON.stringify(want.map((s) => s.id)), `sections ${got.map((s) => s.id).join(',')}\n  expected ${want.map((s) => s.id).join(',')}`);
     const n = got.reduce((a, s) => a + s.states.length, 0);
-    v.check(n === 253, `${n} states, expected 253`);
+    v.check(n === 255, `${n} states, expected 255`);
     for (const w of want) {
       const g = got.find((s) => s.id === w.id);
       if (!g) continue;

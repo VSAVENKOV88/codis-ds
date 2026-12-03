@@ -296,6 +296,19 @@ button.cd-ava{cursor:pointer}
 .cd-ava-group{display:inline-flex;align-items:center}
 .cd-ava-group>.cd-ava{box-shadow:0 0 0 2px var(--cd-bg)}
 .cd-ava-group>*+*{margin-left:-4px}
+/* Стопка присутствия (--stack): статус — кольцо вокруг аватара, точки нет. Каждый аватар — зазор 2px цветом поверхности
+   под стопкой (--cd-ava-gap, по умолчанию --cd-bg — фон шапки) и кольцо 2px цветом человека (--cd-p); соседи
+   перекрываются кольцами, зазор их разделяет. .is-editing — ещё мягкий ореол того же цвета без анимации: тень ::before
+   под кольцом (z-index -1 в изолированной группе) с прозрачностью .55, потому что в components.css нет цветовых
+   функций (только токены). .is-away — приглушён, без кольца; «+N» (--more) — не человек, только зазор. */
+.cd-ava-group--stack{isolation:isolate}
+.cd-ava-group--stack>.cd-ava{margin-right:4px;box-shadow:0 0 0 2px var(--cd-ava-gap,var(--cd-bg)),0 0 0 4px var(--cd-p,var(--cd-pine-750))}
+.cd-ava-group--stack>*+*{margin-left:-2px}
+.cd-ava-group--stack>.cd-ava:last-child{margin-right:0}
+.cd-ava-group--stack>.cd-ava.is-editing::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 0 10px 3px var(--cd-p,var(--cd-pine-750));opacity:.55;pointer-events:none}
+.cd-ava-group--stack>.cd-ava.is-away{box-shadow:0 0 0 2px var(--cd-ava-gap,var(--cd-bg));opacity:.45}
+.cd-ava-group--stack>.cd-ava--more{box-shadow:0 0 0 2px var(--cd-ava-gap,var(--cd-bg))}
+.cd-ava-group--stack .cd-ava__dot{display:none}
 
 /* ---------- 12 Section ← details--section · подписи групп · шапка панели · FAQ ---------- */
 .cd-sec{border-bottom:1px solid var(--cd-border)}

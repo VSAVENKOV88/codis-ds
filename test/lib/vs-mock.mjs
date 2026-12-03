@@ -1,5 +1,5 @@
 // C7/C8 (V3) and K2 for one engine: the built catalog against mock v2 + delta (test/lib/catalog.mjs), in the normal
-// mode and with prefers-reduced-motion: reduce. States: the 253 demo subtrees of #components (figure without its
+// mode and with prefers-reduced-motion: reduce. States: the 255 demo subtrees of #components (figure without its
 // figcaption, .cat-mx > *); token sections: the containers the mock script fills, built statically by the package;
 // examples: the three screens of the examples section (K5, ds-0b1).
 // Equal: tags, attributes (except id), own text, every computed property except custom properties, ::before and
@@ -31,7 +31,7 @@ export async function vsMock(engine) {
       for (const [what, arg] of [['state', { selector: STATE_SELECTOR }], ['section', { ids: GEN_IDS }], ['example', { ids: EX_IDS }]]) {
         const want = await mock.evaluate(collect, arg), got = await pkg.evaluate(collect, arg);
         const label = (i) => `${mode} ${what} ${arg.ids ? '#' + arg.ids[i] : i + 1}`;
-        if (what === 'state') v.check(want.length === 253 && got.length === 253, `${mode}: states mock ${want.length}, package ${got.length}, expected 253`);
+        if (what === 'state') v.check(want.length === 255 && got.length === 255, `${mode}: states mock ${want.length}, package ${got.length}, expected 255`);
         const { diffs, styleKeys } = compareCollected(want, got, label);
         for (const d of diffs) v.fail(d);
         if (styleKeys.length) {
